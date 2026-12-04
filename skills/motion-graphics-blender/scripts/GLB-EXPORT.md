@@ -78,6 +78,20 @@ If a model ever uses an outside asset instead, follow
 [imagery-assets-licensing](../../imagery-assets-licensing/SKILL.md): read the licence on the
 owner's page first; unclear, paid or missing licence means skip.
 
+## 6. product_podium.py + colourway_variants.py (added 2026-12-04)
+
+`product_podium.py` (Template E, ayzz "product in a world": podium island + sun disc +
+floating accents + saturated flood) exports with `--glb` exactly like §1 — product + podium
+meshes only; backdrop, floor, sun disc, floaters, lights and camera stay out.
+`colourway_variants.py` is a plain-python3 driver (like `softworld_variants.py`) that renders
+the podium scene in 4 saturated colourways (coral · electric-blue · lime · violet), one still
+per colourway, plus one GLB per colourway with `--glb`.
+
+**Credits:** both scripts are pure Blender primitives — no external models, textures, HDRIs
+or fonts are used, so there are no third-party assets to credit. A shipped GLB from either
+script still needs the §4 `<model>.glb.credit.json` (author: Zyqor Studio, MIT), with
+`source_url` pointing at `product_podium.py` and `changes` naming the colourway.
+
 ## 5. Not verified here
 
 - EEVEE/GPU rendering (Cycles CPU only on this VM), turntable frame sequences at full

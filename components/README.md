@@ -1,6 +1,6 @@
 # Zyqor Components
 
-15 detailed, reusable UI components, each with a live demo page that works the same on desktop and phone, plain HTML/CSS/JS (no framework, no build step), keyboard and touch support, `prefers-reduced-motion` handling and credits.
+23 detailed, reusable UI components, each with a live demo page that works the same on desktop and phone, plain HTML/CSS/JS (no framework, no build step), keyboard and touch support, `prefers-reduced-motion` handling and credits.
 
 **Live gallery:** https://zyqor-concepts.sites.tab.bot/components/
 
@@ -23,6 +23,14 @@ They were made after a study of current award-level sites (Awwwards Sites of the
 | 13 | [Mega menu](mega-menu/) | Desktop mega panels with hover intent + keyboard; phone full-screen accordion sheet with focus trap. | ESR Bespoke (SOTD Oct 23 2026), Star Atlas |
 | 14 | [Footer with wordmark](footer-wordmark/) | Giant per-letter rising wordmark, Gmail-on-desktop / mailto-on-phone, copy email, local time, legal links. | Emotion Agency, Mana Yerba Mate; ayzz pattern G |
 | 15 | [Search expand](search-expand/) | Icon button expands into a search field; focus moves in on open, Esc closes and returns focus, instant under reduced motion. | Compact nav search on award sites; WAI-ARIA disclosure pattern |
+| 16 | [Colourway morph](colourway-morph/) | Variant switch floods stage, headline, CTA and product with the colourway colour; arrow-key swatches. | ayzz pattern A (§9) |
+| 17 | [Travelling product](travelling-product/) | One product pinned while hero/stats/collection/detail chapters rearrange around it; numbered rail. | ayzz pattern C (§9) |
+| 18 | [Giant type hero](giant-type-hero/) | Viewport-wide condensed word behind the product; word + colour swap per variant. | ayzz pattern B (§9) |
+| 19 | [Orbit fan](orbit-fan/) | Ring of items rotates the active one to front; buttons, dots, drag/swipe, grid fallback. | ayzz pattern E (§9) |
+| 20 | [Exploded callouts](exploded-callouts/) | Product layers separate with thin leader lines and numbered pill labels. | ayzz pattern F (§9) |
+| 21 | [App product page](app-product-page/) | Mobile product hierarchy: media, rating, price, variant radiogroups, sticky CTA bar. | mahsa patterns 1+14 (post summaries) |
+| 22 | [Info cards](info-cards/) | Delivery/returns/warranty 3-card row, one emphasised, expandable proof lists. | mahsa pattern 2 (post summaries) |
+| 23 | [Bottom nav](bottom-nav/) | iOS-style tab bar: labelled tabs, badge, safe-area padding, no-JS fallback. | mahsa pattern 13 (post summaries) |
 
 ## Rules every component follows
 

@@ -1,0 +1,29 @@
+# Docs index
+
+Everything in `docs/`, linked so nothing is orphaned.
+
+## Taste profile (2026-12-04)
+- [taste-profile/TASTE-PROFILE.md](taste-profile/TASTE-PROFILE.md) — the owner's taste: clean, product-focused, animated hero, clear hierarchy
+- [taste-profile/MATCHED-REFERENCES.md](taste-profile/MATCHED-REFERENCES.md) — 114 taste-matched live sites + how the list was built
+- [taste-profile/matched-references.csv](taste-profile/matched-references.csv) — the data
+- [taste-profile/deep-cards/index.md](taste-profile/deep-cards/index.md) — 15 deep teardown cards
+- [taste-profile/ayzz-patterns.md](taste-profile/ayzz-patterns.md) — ayzz patterns A–K as build moves
+- [taste-profile/mahsa-app-patterns.md](taste-profile/mahsa-app-patterns.md) — mahsa redesign lessons
+- [taste-profile/app-ui-patterns.md](taste-profile/app-ui-patterns.md) — 18 app UI pattern cards
+- [taste-profile/similar-designers.md](taste-profile/similar-designers.md) — 9 verified similar designers
+
+## Reference library (552 sites)
+- [website-references-500/index.md](website-references-500/index.md) — 552 breakdowns, pattern synthesis, Top-30 teardowns, legal templates
+- [website-references-500/breakdowns.csv](website-references-500/breakdowns.csv)
+- [website-references-500/pattern-synthesis.md](website-references-500/pattern-synthesis.md)
+- [website-references-500/deep-teardowns/index.md](website-references-500/deep-teardowns/index.md)
+
+## Design studies and guides
+- [how-top-designers-build-unique-sites.md](how-top-designers-build-unique-sites.md) — 20 award sites measured + §9 ayzz study (499 posts)
+- [INTEGRATION.md](INTEGRATION.md) — Modern Web Guidance topic map
+
+## Build system (in skills/)
+- [Pre-build map](../skills/build-spec-and-storyboard/PRE-BUILD-MAP.md) — lock structure before building
+- [Colour combinations](../skills/colour-systems/examples/combinations-30.md) — 30 WCAG-checked palettes
+- [GLB export](../skills/motion-graphics-blender/scripts/GLB-EXPORT.md) — Blender → web 3D pipeline
+- Legal templates: [privacy](website-references-500/legal-templates/privacy-template.md) · [terms](website-references-500/legal-templates/terms-template.md) · [contact](website-references-500/legal-templates/contact-template.md)

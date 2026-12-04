@@ -24,6 +24,14 @@ sites are never committed here (private study notes only).
 
 Blocked, dead and timed-out sites were recorded, never retried or substituted.
 
+## Taste-matched subset (2026-12-04)
+
+The owner rejected this library's Top 30 as not his taste and gave
+@ayzz.thedesigner + @uidesignmahsa instead. The taste-matched round —
+114 live sites (36 filtered from this 552 + 78 new), 15 deep cards, app UI
+patterns — lives in [../taste-profile/TASTE-PROFILE.md](../taste-profile/TASTE-PROFILE.md).
+Start there for product-hero or app work; this library remains the wide pool.
+
 ## How to use
 
 1. Pick 3-5 references per project with
