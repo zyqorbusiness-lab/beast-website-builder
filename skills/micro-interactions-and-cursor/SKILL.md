@@ -1,6 +1,6 @@
 ---
 name: micro-interactions-and-cursor
-description: The small interactions judges click on and clients feel - a full state matrix for every control (hover, focus, press, disabled, loading, success, error), the magnetic button with its three layers, a lerp cursor with context labels, cursor-proximity border light and tilt, tactile press feedback, the squish toggle, odometer numbers (real numbers only), accordion height physics, real-action toasts, opt-in sound, skeletons, forms that confirm honestly, and the touch equivalent of every pointer effect. Numeric specs, tested vanilla code, links to the 14 components in site/components.
+description: The small interactions judges click on and clients feel - a full state matrix for every control (hover, focus, press, disabled, loading, success, error), the magnetic button with its three layers, a lerp cursor with context labels, cursor-proximity border light and tilt, tactile press feedback, the squish toggle, odometer numbers (real numbers only), accordion height physics, real-action toasts, opt-in sound, skeletons, forms that confirm honestly, and the touch equivalent of every pointer effect. Numeric specs, tested vanilla code, links to the 15 components in components/.
 when_to_use: "add hover effects / click effects", "magnetic button", "custom cursor", "make buttons feel premium", "micro-interactions", "the site feels dead", "button states", "form success state", "add sound on click", reviewing interaction quality before shipping
 license: MIT (text and code). Sources in CREDITS.md.
 version: 1.0.0
@@ -20,8 +20,8 @@ list every control -> fill the state matrix (section 2) -> pick one behaviour pe
 ```
 
 `examples/index.html` runs every pattern here (tested at 1440 / 390 / 360 and with reduced motion). The repo's
-[`site/components/`](../../components/) has 14 production components built on the same rules
-(magnetic-button, cursor-follower, image-trail, liquid-glass-card, mega-menu, page-transition, preloader,
+[`site/components/`](../../components/) has 15 production components built on the same rules
+(magnetic-button, search-expand, cursor-follower, image-trail, liquid-glass-card, mega-menu, page-transition, preloader,
 pricing-table, quote-carousel, marquee, split-text, sticky-story, scroll-3d-stage, footer-wordmark).
 
 ---
@@ -329,7 +329,63 @@ Sound belongs where it is the brand (a music school's strings, a hi-fi deck); el
 |---|---|
 | `examples/index.html` | magnetic CTA, cursor with labels, border light + tilt, copy with press feedback, squish toggle, odometer, accordion, toast, opt-in sound with equaliser mute, form states, skeleton; self-tests for dead buttons and target sizes |
 | `../interactive-product-configurator/` | drag-to-build configurators (pizza builder lead example, concept P041) |
-| `../../components/` | 14 production components (live: https://zyqor-concepts.sites.tab.bot/components/) |
+| `../../components/` | 15 production components (live: https://zyqor-concepts.sites.tab.bot/components/) |
+| [`../../components/search-expand/`](../../components/search-expand/) | expanding search button: toggle, focus-in on open, Esc closes, aria-expanded |
+
+## 16. Button-states system (reference implementation)
+
+Section 2 is the matrix; this is the contract every button in `../../components/` now ships with, so a state
+never has to be re-invented per component. The reference implementations are
+[`magnetic-button`](../../components/magnetic-button/) (hover / focus / press / disabled) and
+[`search-expand`](../../components/search-expand/) (disclosure + input).
+
+| State | Trigger | Visual + timing | Reduced-motion equivalent |
+|---|---|---|---|
+| Hover | `(hover:hover) and (pointer:fine)` only | one change (fill, roll, lean), 180 ms expo out | fill appears with no transition |
+| Press | `:active` and the JS `.is-pressed` class | scale .96, 90 ms in / 180 ms out; on touch this IS the hover | scale removed, state colour still changes |
+| Focus-visible | keyboard focus | the hover visual plus a 2px accent outline, offset 3px, instant | outline stays; no roll or lean |
+| Disabled | `disabled` or `aria-disabled="true"` | 45% opacity, `cursor: not-allowed`, no pull/fill/press; JS checks before any effect; say why next to it | same (nothing moves) |
+| Loading | real async work started | label swaps to a short verb ("Sending"), width locked, starts within 100 ms, prevents double submit | label swap only, no spinner spin |
+| Success | the action really finished | brief text ("Sent", "Copied") in ink, 1.2-2 s, then revert; `aria-live="polite"` | text swap only |
+| Error | the action really failed | message in words next to the control, focus moved to it, never colour alone | same (nothing moves) |
+
+Rules that keep the system honest:
+
+- **Press works without JS.** `:active{scale:.96}` in CSS, the JS class only mirrors it for pointer tracking.
+- **Focus is never weaker than hover.** Every hover visual has a `:focus-visible` twin, and the outline ring is
+  added on top so focus reads on every background.
+- **Disabled is checked in JS, not only styled.** Pointer handlers return early when `disabled` or
+  `aria-disabled="true"`, so a disabled control cannot fill, lean or ripple.
+- **Loading and success are real.** A loading label only while work is actually running; success text only after
+  it finished. No fake progress, no confetti (MI-R3, MI-R5).
+
+### Search-expand pattern
+
+A search icon button in a compact nav expands into a field
+([`search-expand`](../../components/search-expand/)):
+
+- The toggle is a real `<button>` with `aria-expanded` and `aria-controls` pointing at the field; the icon is
+  inline SVG, the input keeps a real `<label>` (visually hidden is fine, placeholder-only is not).
+- Opening moves focus into the input. Esc closes and returns focus to the toggle. Focus leaving an empty field
+  closes it; a field with text stays open.
+- While closed, the input and clear button leave the tab order (`tabindex="-1"`), so keyboard users never land
+  on an invisible field.
+- Width animates 320 ms expo out from the 52px toggle to `min(340px, 72vw)`; under reduced motion the change is
+  instant and the focus behaviour is identical. The clear button shows only when there is text and keeps focus
+  in the input.
+
+### Cursor label rules
+
+For the lerp cursor (section 5) and any labelled ring:
+
+- One word, a verb ("View", "Drag", "Play", "Open"), at most 8 characters, mono uppercase. No arrow glyphs, no
+  emoji (MI-R11).
+- The label explains what a click does; it is never the only cue. The target underneath still reads as a link or
+  button without the cursor.
+- Labels hide over text fields (the caret wins) and the whole follower is off on touch and under reduced motion
+  (the ring then sits exactly on the pointer, or is not rendered at all).
+- Colour comes from the page's three-colour palette; the label circle uses ink on canvas, never a neon or
+  purple fill.
 
 ## Sources
 

@@ -111,6 +111,17 @@ His signature: a light grey or blurred-colour backdrop, **one big rounded browse
 
 Where these live in this repo: A, B, C, E, F and D are combined in the portfolio's Worlds section; G is the [`footer-wordmark`](../components/footer-wordmark/) and [`split-text`](../components/split-text/) components; I is the [`pricing-table`](../components/pricing-table/) odometer and [`liquid-glass-card`](../components/liquid-glass-card/); K is [`scroll-3d-stage`](../components/scroll-3d-stage/). The concept library assigns one or two pattern letters per concept so no two concepts repeat a design.
 
+Update 2026-12-04: patterns A, B, C, E and F are now dedicated components
+([`colourway-morph`](../components/colourway-morph/),
+[`giant-type-hero`](../components/giant-type-hero/),
+[`travelling-product`](../components/travelling-product/),
+[`orbit-fan`](../components/orbit-fan/),
+[`exploded-callouts`](../components/exploded-callouts/)), H has a Blender
+template (`skills/motion-graphics-blender/scripts/product_podium.py`), and
+the full build method is the [`product-hero-system`](../skills/product-hero-system/SKILL.md)
+skill. The owner's taste profile built on this study is in
+[`docs/taste-profile/TASTE-PROFILE.md`](taste-profile/TASTE-PROFILE.md).
+
 ## 10. Before you build: ten questions
 
 1. What is the one sentence idea, "[product] as [thing or place]"?

@@ -3,6 +3,7 @@
 Run:  blender -b --factory-startup -P text3d.py -- --text "SHIP\nFASTER" --style chrome --side "#2453ff" \
          --bg1 "#ffe3d3" --bg2 "#ff8f73" --seconds 2.5 --anim slam --out /tmp/t3d   (or --still /tmp/t.png --frame 30)
 Args: --text (\n = new line, each line animates separately)  --font ArchivoBlack-400.ttf|BricolageGrotesque-800.ttf
+      (font names resolve via mk3d.resolve_font: scripts/fonts/ first, then licence-clear system fonts — see fonts/README.md)
       --style chrome|plastic|split|clay   --face/--side hex   --bg1/--bg2 backdrop gradient (top/bottom)  --transparent 1
       --anim slam|rise|flip|none  --stagger 0.12  --cam push|orbit|static  --extrude 0.22 --bevel 0.035
       --seconds --fps --samples --w --h  --save_blend F.blend

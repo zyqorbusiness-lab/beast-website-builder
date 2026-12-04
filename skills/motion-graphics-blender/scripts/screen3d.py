@@ -17,6 +17,10 @@ from mathutils import Vector
 
 a = args(dict(media="", img_w=2160, img_h=1350, shots="", seconds=8.0, fps=30, samples=12, w=810, h=1440,
               body="#0d0f14", out="", still="", stills="", still_dir="", frame=1, start=0, end=0, save_blend="", fmt="WEBP", width=3.2))
+if not a["media"] or not os.path.exists(a["media"]):
+    raise RuntimeError("screen3d.py needs --media <screenshot.png|screen.mp4> (an existing file). "
+                       f"Got --media {a['media']!r}. Make screenshots first (see SKILL.md Template B), "
+                       "or generate one with screen_video.py; pass --img_w/--img_h matching the media.")
 FPS = a["fps"]; T = a["seconds"]
 s = reset_scene(a["w"], a["h"], FPS, T, a["samples"], motion_blur=True, transparent=True)
 if a["fmt"].upper() == "WEBP":

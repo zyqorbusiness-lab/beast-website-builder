@@ -289,3 +289,14 @@ Don't:
 - Awwwards, https://www.awwwards.com/ ; CSS Design Awards, https://www.cssdesignawards.com/ ; The FWA, https://thefwa.com/ ; siteinspire, https://www.siteinspire.com/.
 - Chrome DevTools documentation (Network, Performance, Animations, Rendering panels), https://developer.chrome.com/docs/devtools ; Playwright `recordVideo`; FFmpeg `fps` filter.
 - Licences: three.js (MIT), Lenis (MIT), GSAP (GreenSock's own licence).
+
+## Top-30 cards from the 552 library (2026-12-04)
+
+`docs/website-references-500/deep-teardowns/` holds judgment cards for the
+Top 30 of the 552-site library (10 per tier), written 2026-12-04 from text
+fetches because sandbox Chromium had no internet route (`teardown.mjs`
+measured the offline page; evidence in the folder's index). Their measured
+halves are labelled unavailable, motion timing is inference, and fps /
+real-phone / real-GPU are not verified. Re-run `teardown.mjs` on a networked
+machine to fill the measured half before quoting any weight. Screenshots stay
+private study notes and are never committed, per section 11.

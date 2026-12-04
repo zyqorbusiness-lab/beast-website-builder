@@ -47,6 +47,7 @@
     <div><p class="mono">Small, in a nav</p><a class="mb mb--small" href="index.html#demo" data-magnetic>Menu</a></div>
     <div><p class="mono">Strong pull</p><a class="mb" href="index.html#demo" data-magnetic data-strength="0.45" data-radius="140">Pull me harder</a></div>
     <div><p class="mono">No pull, fill only</p><a class="mb mb--outline" href="index.html#demo" data-magnetic data-strength="0">Quiet button</a></div>
+    <div><p class="mono">Disabled</p><button class="mb" type="button" data-magnetic disabled>Sold out</button></div>
   </div>
   <p class="mb-note">Move the pointer near a button: it leans toward you before you touch it. The colour fills from the exact point you enter and drains out where you leave. On a phone, tap: the press and the ripple start under your finger.</p>
 </div>
@@ -56,7 +57,7 @@
     <h2 id="use-h">Use it</h2>
     <p>Copy the folder <code>magnetic-button/</code> (the <code>.js</code> and <code>.css</code> files) into your project. No build step and no framework.</p>
     <h3>Behaviour</h3>
-    <ul><li>Pull, label roll and arrow turn run only on a mouse or trackpad (<code>hover:hover and pointer:fine</code>).</li><li>Touch: a short press (scale .96) and a fill ripple from the tap point; nothing depends on hover.</li><li>Keyboard: <code>:focus-visible</code> shows the fill and the rolled label, so focus is as visible as hover.</li><li><code>prefers-reduced-motion</code>: no movement at all, the fill appears without animation.</li><li>The duplicate label is <code>aria-hidden</code>, so screen readers read the text once.</li><li>One rAF spring per button, and it stops when the button is at rest (no idle loop).</li></ul>
+    <ul><li>Pull, label roll and arrow turn run only on a mouse or trackpad (<code>hover:hover and pointer:fine</code>).</li><li>Touch: a short press (scale .96) and a fill ripple from the tap point; nothing depends on hover.</li><li>Keyboard: <code>:focus-visible</code> shows the fill, the rolled label and a 2px accent outline, so focus is as visible as hover.</li><li>Disabled (<code>disabled</code> or <code>aria-disabled="true"</code>): 45% opacity, no pull, fill or press.</li><li><code>prefers-reduced-motion</code>: no movement at all, the fill appears without animation.</li><li>The duplicate label is <code>aria-hidden</code>, so screen readers read the text once.</li><li>One rAF spring per button, and it stops when the button is at rest (no idle loop).</li></ul>
     <h3>Credits</h3>
     <ul><li>Spec from Sujon's own Drive guide (Master Award Web Design System, section 6.1: radius pull 0.28, label 0.14, entry-point fill, label slot roll).</li><li>Technique seen on many award sites, for example <a href="https://lusion.co/" target="_blank" rel="noopener noreferrer">Lusion</a> and <a href="https://landonorris.com/" target="_blank" rel="noopener noreferrer">landonorris.com by OFF+BRAND</a>. Written from scratch; no code copied.</li></ul>
   </div>

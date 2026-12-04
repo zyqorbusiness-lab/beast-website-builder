@@ -208,9 +208,66 @@ def key(obj, path, t, value, ease="expo", fps=None, index=-1):
                     kp.interpolation = ip; kp.easing = ez
                     if ip == "BACK": kp.back = 1.6
 
+# ---------- font resolution (no font binaries in this repo) ----------
+# Order: 1) explicit path, 2) scripts/fonts/<name> (user-supplied OFL fonts + credit.json),
+# 3) licence-clear system fonts by known-name map, 4) fontconfig (fc-match) if present,
+# 5) generic OFL-first fallback chain. Licences verified on the build VM from
+# /usr/share/doc/fonts-noto-core/copyright (Noto: SIL OFL 1.1, Google Inc./LLC),
+# /usr/share/doc/fonts-liberation/copyright (Liberation: SIL OFL 1.1, Red Hat),
+# /usr/share/doc/fonts-dejavu-core/copyright (DejaVu: Bitstream Vera licence — use-only
+# fallback here; do NOT copy DejaVu files into the repo, it is not on the credit allow-list).
+_FONT_DIRS = [d for d in os.environ.get("MK3D_FONT_DIRS", "").split(os.pathsep) if d] + [
+    "/usr/share/fonts/truetype/noto", "/usr/share/fonts/truetype/liberation",
+    "/usr/share/fonts/truetype/dejavu", "/usr/share/fonts/opentype/noto",
+    os.path.expanduser("~/.fonts"), os.path.expanduser("~/.local/share/fonts")]
+_FONT_MAP = {
+    "ArchivoBlack-400.ttf": ["NotoSansDisplay-Black.ttf", "NotoSans-Black.ttf", "LiberationSans-Bold.ttf", "DejaVuSans-Bold.ttf"],
+    "BricolageGrotesque-800.ttf": ["NotoSansDisplay-Bold.ttf", "NotoSans-Bold.ttf", "LiberationSans-Bold.ttf", "DejaVuSans-Bold.ttf"],
+    "Inter-700.ttf": ["NotoSans-Bold.ttf", "LiberationSans-Bold.ttf", "DejaVuSans-Bold.ttf"],
+    "SpaceGrotesk-700.ttf": ["NotoSansDisplay-Bold.ttf", "NotoSans-Bold.ttf", "LiberationSans-Bold.ttf", "DejaVuSans-Bold.ttf"],
+    "InstrumentSerif-400-italic.ttf": ["NotoSerifDisplay-Italic.ttf", "NotoSerif-Italic.ttf", "LiberationSerif-Italic.ttf"],
+}
+_FONT_FALLBACK = ["NotoSans-Bold.ttf", "LiberationSans-Bold.ttf", "DejaVuSans-Bold.ttf",
+                  "NotoSans-Regular.ttf", "LiberationSans-Regular.ttf", "DejaVuSans.ttf"]
+
+def _find_in_dirs(name):
+    for d in _FONT_DIRS:
+        p = os.path.join(d, name)
+        if os.path.exists(p): return p
+    return None
+
+def resolve_font(font):
+    """Resolve a requested font file name to an existing font path (see order above). Prints the choice."""
+    tried = []
+    if os.path.isabs(font) or os.sep in font:
+        tried.append(font)
+        if os.path.exists(font): print(f"[mk3d] font {font!r} -> {font} (explicit path)"); return font
+    local = os.path.join(FONTS, os.path.basename(font)); tried.append(local)
+    if os.path.exists(local): print(f"[mk3d] font {font!r} -> {local} (scripts/fonts)"); return local
+    for cand in _FONT_MAP.get(os.path.basename(font), []):
+        tried.append(cand); p = _find_in_dirs(cand)
+        if p: print(f"[mk3d] font {font!r} -> {p} (system font map)"); return p
+    try:  # best-effort fontconfig lookup by family name derived from the file name
+        import shutil, subprocess
+        fc = shutil.which("fc-match")
+        if fc:
+            fam = os.path.basename(font).rsplit(".", 1)[0].split("-")[0]
+            out = subprocess.run([fc, "-f", "%{file}", fam + ":weight=bold"], capture_output=True, text=True, timeout=10).stdout.strip()
+            tried.append(f"fc-match {fam}:weight=bold -> {out or '(none)'}")
+            if out and os.path.exists(out): print(f"[mk3d] font {font!r} -> {out} (fontconfig)"); return out
+    except Exception as e:
+        tried.append(f"fontconfig lookup failed: {e}")
+    for cand in _FONT_FALLBACK:
+        tried.append(cand); p = _find_in_dirs(cand)
+        if p: print(f"[mk3d] font {font!r} -> {p} (generic fallback)"); return p
+    raise RuntimeError(
+        f"mk3d: cannot resolve font {font!r}. Tried: {tried}. "
+        "Install licence-clear system fonts (e.g. fonts-noto-core / fonts-liberation, SIL OFL 1.1) "
+        "or drop an OFL TTF with a matching .credit.json into scripts/fonts/ (see scripts/fonts/README.md).")
+
 def text_obj(body, font="ArchivoBlack-400.ttf", size=1.0, extrude=0.18, bevel=0.03, bevel_res=5, align="CENTER", spacing=1.0, line=0.85):
     cu = bpy.data.curves.new("T_" + body[:8], "FONT"); cu.body = body
-    cu.font = bpy.data.fonts.load(os.path.join(FONTS, font), check_existing=True)
+    cu.font = bpy.data.fonts.load(resolve_font(font), check_existing=True)
     cu.size = size; cu.extrude = extrude; cu.bevel_depth = bevel; cu.bevel_resolution = bevel_res
     cu.align_x = align; cu.align_y = "CENTER"; cu.space_character = spacing; cu.space_line = line
     cu.offset = 0.0

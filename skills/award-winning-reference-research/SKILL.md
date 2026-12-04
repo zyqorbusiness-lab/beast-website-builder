@@ -140,3 +140,15 @@ page 1 + FWA winners feed; CSSDA attempted and recorded unavailable with its HTT
 listing candidates, not individually verified. Exactly two sites have individual verification cards in
 `examples/verified/` - each card records the source page URL, the scoped award-mark evidence (title suffix + jury
 box corroboration), the jury score, the live site URL and the check date from that page read.
+
+## The 552-site breakdown library (2026-12-04)
+
+`docs/website-references-500/` holds the measured pool this skill picks from:
+`breakdowns.csv` (552 structured breakdowns, one polite visit per homepage on
+2026-12-04: ok 511, fetch-error 27, http-error 8, blocked-429 3, blocked-403 3;
+every row labels measured vs inference, failures recorded never retried),
+`pattern-synthesis.md` (recurring structures/colours/tech per tier with real
+counts), `deep-teardowns/` (Top-30 judgment cards; measured half pending a
+networked `teardown.mjs` run), and `scripts/breakdown-fetch.mjs` (the fetcher).
+Start at `docs/website-references-500/index.md`. The library is the pool, not
+the study: still pick 3-5 per project and tear those down properly.

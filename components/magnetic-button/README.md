@@ -41,11 +41,22 @@ To use it, copy `magnetic-button.js` and `magnetic-button.css`. Everything else 
 | `label (JS)` | 0.5 | Label parallax as a share of the button move (the Drive spec: 0.28 button, 0.14 label). |
 | `stiffness / damping (JS)` | 0.14 / 0.72 | Spring feel. Higher stiffness snaps faster; lower damping wobbles more. |
 
+## States
+
+| State | What you see | How |
+|---|---|---|
+| Hover (pointer: fine) | Button leans toward the pointer, fill grows from the entry point, label rolls, arrow turns | `.is-in` class from JS; no hover on touch |
+| Focus-visible | Fill + rolled label, plus a 2px accent outline offset 3px | `:focus-visible` in CSS, fill centred by JS on focus |
+| Pressed | Scale .96 | `.is-pressed` from JS and `:active` in CSS (works without JS) |
+| Disabled | 45% opacity, `cursor: not-allowed`, no pull, fill or press | `:disabled` or `aria-disabled="true"`; JS checks both before any effect |
+| Reduced motion | No movement at all; the fill appears without animation | `prefers-reduced-motion` in CSS, pull skipped in JS |
+
 ## Behaviour (desktop, phone, keyboard, reduced motion)
 
 - Pull, label roll and arrow turn run only on a mouse or trackpad (hover:hover and pointer:fine).
 - Touch: a short press (scale .96) and a fill ripple from the tap point; nothing depends on hover.
-- Keyboard: :focus-visible shows the fill and the rolled label, so focus is as visible as hover.
+- Keyboard: :focus-visible shows the fill, the rolled label and a 2px accent outline, so focus is as visible as hover.
+- Disabled (`disabled` or `aria-disabled="true"`): 45% opacity, no pull, fill or press; say why next to it.
 - prefers-reduced-motion: no movement at all, the fill appears without animation.
 - The duplicate label is aria-hidden, so screen readers read the text once.
 - One rAF spring per button, and it stops when the button is at rest (no idle loop).
