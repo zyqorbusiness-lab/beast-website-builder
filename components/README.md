@@ -1,6 +1,6 @@
 # Zyqor Components
 
-23 detailed, reusable UI components, each with a live demo page that works the same on desktop and phone, plain HTML/CSS/JS (no framework, no build step), keyboard and touch support, `prefers-reduced-motion` handling and credits.
+28 detailed, reusable UI components, each with a live demo page that works the same on desktop and phone, plain HTML/CSS/JS (no framework, no build step), keyboard and touch support, `prefers-reduced-motion` handling and credits.
 
 **Live gallery:** https://zyqor-concepts.sites.tab.bot/components/
 
@@ -31,6 +31,11 @@ They were made after a study of current award-level sites (Awwwards Sites of the
 | 21 | [App product page](app-product-page/) | Mobile product hierarchy: media, rating, price, variant radiogroups, sticky CTA bar. | mahsa patterns 1+14 (post summaries) |
 | 22 | [Info cards](info-cards/) | Delivery/returns/warranty 3-card row, one emphasised, expandable proof lists. | mahsa pattern 2 (post summaries) |
 | 23 | [Bottom nav](bottom-nav/) | iOS-style tab bar: labelled tabs, badge, safe-area padding, no-JS fallback. | mahsa pattern 13 (post summaries) |
+| 24 | [Floating glass cards](floating-glass-cards/) | Frosted stat/feature cards float over a hero stage: staggered entrance, gentle float loop, pointer parallax, solid fallback, stacks on phone. | taste-board-2 cards 1, 5, 9, 11, 13 (Orizon, Guardent, Bluebird, UIxShuvo, Mindly) |
+| 25 | [Side icon nav](side-icon-nav/) | Vertical icon rail in a rounded browser card: sliding active indicator, tooltips on hover/focus, arrow-key nav, bottom bar on phone. | taste-board-2 card 1 (Orizon Design) |
+| 26 | [Bento feature grid](bento-feature-grid/) | Asymmetric bento of feature cards with one accent-filled cell, inline-SVG illustrations, staggered scroll reveal. | taste-board-2 cards 4, 5, 14, 15 (ARINS, Guardent, WizardZ, Aeline) |
+| 27 | [Stat chips row](stat-chips-row/) | Social-proof numbers row: big number + label chips, initial-circle avatar cluster, eased count-up on scroll, screen-reader-safe final values. | taste-board-2 cards 1, 3, 6, 8, 10, 12 |
+| 28 | [Floating UI carousel](floating-ui-carousel/) | Dashboard cards in a CSS-3D perspective row: centre card flat, sides angled; buttons, dots, keys, swipe; no-JS scroll-snap fallback. | taste-board-2 cards 6, 11, 15 (Tenista, UIxShuvo, Aeline) |
 
 ## Rules every component follows
 

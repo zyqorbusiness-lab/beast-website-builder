@@ -25,7 +25,26 @@ Honest note: Instagram profiles were **not** directly read (login-walled / not c
 | UIX Maruf Hossen — Behance `marufbillah26` | app | Behance "Mobile App Redesign" service: full-scale redesign eliminating friction, defining structure/hierarchy first, then pixel-perfect Figma UI + design system. | https://www.behance.net/marufbillah26/services/669055/Mobile-App-Redesign | 2026-12-04 |
 | AgenceMe — Instagram `@agenceme` (per Creative Bloq) | app + web | Creative Bloq describes the feed as "lots of clean and minimal interfaces" from a product design agency — the clean/minimal pole of the taste, closest to mahsa-style hierarchy. | https://www.creativebloq.com/features/20-uxui-instagram-accounts-you-must-follow | 2026-12-04 |
 
-## What was excluded, and why
+## Taste board 2 designers (owner-sent images, 2026-12-04)
+
+These names come from credits visible inside the 14 reference images the
+owner sent on 2026-12-04 (see [taste-board-2.md](taste-board-2.md)).
+Evidence is the image itself (kept in
+[reference-photos/](reference-photos/README.md), private study only);
+their profiles were **not** opened or verified in this round, so treat
+this as a credits list, not a verified list.
+
+| Name / handle | Style (web/app) | Why matches (one line) | Evidence | Checked |
+|---|---|---|---|---|
+| Orizon Design | web | Real-estate hero in a rounded browser card: side icon rail, glass property card, filter pills, stat card. | Credit text in image ("ORIZON DESIGN") | 2026-12-04 |
+| @by.shivaa | web | Giant type over photo band (botany) and product-over-type hero with spec stat cards (Pro Spray). | Handle in image header | 2026-12-04 |
+| @hamida_jannat | web | Landing-page designer: giant type + phone-in-hand hero, floating stat chips, bento steps (Guardent, Nuvica). | Handle + watermark in images | 2026-12-04 |
+| UIxShuvo | web | Clean travel booking: rounded photo hero, destination cards, highlighted 3-step cards, partner row. | Logo in image header | 2026-12-04 |
+| @smart_girl1 (Telegram) | web | Artify marketplace concept: portrait hero, artist/item card system, dark band, lime accent. | "tg: @smart_girl1" on image frame | 2026-12-04 |
+
+Brands pictured without a visible designer credit (ARINS, Tenista, Milkios,
+Bluebird, Mindly, WizardZ, Aeline, and the digital-marketing agency shot)
+are analysed in taste-board-2.md but not listed as designers here.
 
 `social.search` also surfaced recent Instagram redesign creators whose posts match the taste closely (e.g. colourway/flavour-switch product pages and before/after hero redesigns). They were **not** put in the verified table because no portfolio site, Behance/Dribbble profile, or article page could be opened to verify the handle-to-person link without Instagram access — search results for those names were ambiguous (multiple different people with the same first name). Including them would have meant guessing which portfolio belonged to which handle. If Instagram is connected later, those leads can be re-checked directly and promoted into this list.
 

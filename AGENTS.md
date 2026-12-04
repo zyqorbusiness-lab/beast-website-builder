@@ -18,7 +18,7 @@ coding agent. If you are that agent, read these first, in this order:
 
 - `skills/`: 46 self-contained design and build skills. Start with
   `skills/premium-website-playbook/`.
-- `components/`: 23 reusable UI components (plain HTML/CSS/JS, keyboard,
+- `components/`: 28 reusable UI components (plain HTML/CSS/JS, keyboard,
   touch, reduced motion handled). Start from one before writing from scratch.
 - `guidance/`: vendored Modern Web Guidance (Google, Apache-2.0). Query it
   before writing UI code: `npm run guidance -- search "<platform pattern>"`,
@@ -30,6 +30,14 @@ coding agent. If you are that agent, read these first, in this order:
 
 ## Before you say done
 
+- **Beast quality gate (owner rule, 2026-12-04, strictest rule, no time
+  limit):** biggest focus on structure, colour theory, UI/UX design and
+  animation. Keep upgrading until the site looks fully premium, a "beast"
+  that cannot be upgraded further. Run the four-area checklist in
+  [docs/quality-gate.md](docs/quality-gate.md) against the owner's
+  references; iterate until no item fails; the owner judges from
+  screenshots before anything is called done. Never rush a build to
+  "done".
 - `npm run validate` and `npm test` pass *after your last edit*.
 - Every page you touched passes `node skills/qa-harness/qa.mjs <folder>`
   (1440 / 390 / 360 plus reduced motion, zero console errors; warnings read).
