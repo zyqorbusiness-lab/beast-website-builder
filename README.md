@@ -1,7 +1,7 @@
 # Beast Website Builder
 
 One free toolkit for designing and building premium websites with an AI coding
-agent: **38 design skills** that teach the craft, **14 production UI
+agent: **43 design skills** that teach the craft, **14 production UI
 components** you can drop in, **203 modern-web use-case guides with a search
 CLI** that keep the code current, and a **workflow** that ties them together
 with an evidence gate before anything ships.

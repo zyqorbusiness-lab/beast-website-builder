@@ -37,3 +37,9 @@ Zyqor Studio, or any site built with it.
    The workflow's evidence rules in WORKFLOW.md credit Gravitas by
    udaysharmadev (MIT), https://github.com/udaysharmadev/Gravitas -
    the six invariants are summarised there and linked, not copied.
+
+Design-skill additions (4 Dec 2026), all MIT:
+   skills/taste-skill/ from github.com/Leonxlnx/taste-skill (Leonxlnx; bundled photo/icon/object assets omitted, see UPSTREAM-ASSETS.md)
+   skills/emil-design-engineering/ from github.com/emilkowalski/skills (Emil Kowalski)
+   skills/vercel-web-design-guidelines/ from github.com/vercel-labs/agent-skills (Vercel; MIT per upstream README)
+   skills/anti-ui-slop-uizze/ and skills/thinkui-references/ are pointers to hosted services; nothing vendored.

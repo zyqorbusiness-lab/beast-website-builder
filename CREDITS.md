@@ -9,6 +9,10 @@
 | scroll-world (engine rules adapted) | cyw | MIT | mapped in `docs/beast/SKILLS_SOURCE_MAP.md` |
 | three.js | three.js authors | MIT | `components/_shared/vendor/three/` |
 | Gravitas (six invariants adapted) | udaysharmadev | MIT | `skills/gravitas-thinking/` (model-neutral skill + per-model adapters; runtime not vendored), referenced in `WORKFLOW.md` and `AGENTS.md` |
+| Taste Skill (design-taste-frontend) | Leonxlnx | MIT | `skills/taste-skill/` (vendored from github.com/Leonxlnx/taste-skill) |
+| Emil Design Engineering pack | Emil Kowalski | MIT | `skills/emil-design-engineering/` (vendored from github.com/emilkowalski/skills) |
+| Web Design Guidelines | Vercel | MIT (per upstream README) | `skills/vercel-web-design-guidelines/` (from github.com/vercel-labs/agent-skills) |
+| Uizze, ThinkUI | their owners | n/a | pointer skills only, nothing vendored |
 
 ## Bundled assets (components/_shared/assets/)
 
