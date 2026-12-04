@@ -10,26 +10,31 @@ reuse the designs, photos, copy or assets in any build, and do not treat
 their presence here as a licence.** Technique analysis lives in
 [../taste-board-2.md](../taste-board-2.md).
 
+> GitHub note (2026-12-04): the 14 JPG files are **not** in the GitHub
+> repository. The owner decided they stay in the local repo only
+> ("Tu photo mat upload kar"), so this table lists filenames without
+> links; the files exist only in the owner's local clone.
+
 Source for every file: user-supplied reference (WhatsApp upload,
 2026-12-04). Designer credit is transcribed from text visible in the
 image itself; where no credit is visible, the table says so.
 
 | File | Design shown | Designer credit (visible in image) | Analysis card |
 |---|---|---|---|
-| [01-orizon-real-estate.jpg](01-orizon-real-estate.jpg) | Real-estate hero, rounded browser card, side icon rail | ORIZON DESIGN | taste-board-2 card 1 |
-| [02-by-shivaa-botany-prospray.jpg](02-by-shivaa-botany-prospray.jpg) | "botany" editorial hero + Pro Spray product hero (two designs, one image) | @by.shivaa | cards 2–3 |
-| [03-arins-finance.jpg](03-arins-finance.jpg) | ARINS finance SaaS landing | none visible (brand: ARINS) | card 4 |
-| [04-hamida-jannat-guardent.jpg](04-hamida-jannat-guardent.jpg) | Guardent security landing | @hamida_jannat | card 5 |
-| [05-tenista-tennis.jpg](05-tenista-tennis.jpg) | Tenista tennis club | none visible (brand: TENISTA) | card 6 |
-| [06-milkios.jpg](06-milkios.jpg) | Milkios plant milks | none visible (brand: Milkios) | card 7 |
-| [07-digital-marketing-agency.jpg](07-digital-marketing-agency.jpg) | Digital-marketing agency (dark green + lime) | none visible | card 8 |
-| [08-bluebird.jpg](08-bluebird.jpg) | Bluebird security/AI hero | none visible (brand: BLUEBIRD) | card 9 |
-| [09-hamida-jannat-nuvica.jpg](09-hamida-jannat-nuvica.jpg) | Nuvica medical | @hamida_jannat | card 10 |
-| [10-uixshuvo-travel.jpg](10-uixshuvo-travel.jpg) | Travel booking (SkyWings) | UIxShuvo (logo) | card 11 |
-| [11-artify.jpg](11-artify.jpg) | Artify digital-art marketplace | @smart_girl1 (Telegram, on frame) | card 12 |
-| [12-mindly.jpg](12-mindly.jpg) | Mindly minimal SaaS hero | none visible (brand: Mindly) | card 13 |
-| [13-wizardz.jpg](13-wizardz.jpg) | WizardZ agency bento services | none visible (brand: WizardZ) | card 14 |
-| [14-aeline.jpg](14-aeline.jpg) | Aeline AI consulting template | none visible (brand: Aeline) | card 15 |
+| `01-orizon-real-estate.jpg` | Real-estate hero, rounded browser card, side icon rail | ORIZON DESIGN | taste-board-2 card 1 |
+| `02-by-shivaa-botany-prospray.jpg` | "botany" editorial hero + Pro Spray product hero (two designs, one image) | @by.shivaa | cards 2–3 |
+| `03-arins-finance.jpg` | ARINS finance SaaS landing | none visible (brand: ARINS) | card 4 |
+| `04-hamida-jannat-guardent.jpg` | Guardent security landing | @hamida_jannat | card 5 |
+| `05-tenista-tennis.jpg` | Tenista tennis club | none visible (brand: TENISTA) | card 6 |
+| `06-milkios.jpg` | Milkios plant milks | none visible (brand: Milkios) | card 7 |
+| `07-digital-marketing-agency.jpg` | Digital-marketing agency (dark green + lime) | none visible | card 8 |
+| `08-bluebird.jpg` | Bluebird security/AI hero | none visible (brand: BLUEBIRD) | card 9 |
+| `09-hamida-jannat-nuvica.jpg` | Nuvica medical | @hamida_jannat | card 10 |
+| `10-uixshuvo-travel.jpg` | Travel booking (SkyWings) | UIxShuvo (logo) | card 11 |
+| `11-artify.jpg` | Artify digital-art marketplace | @smart_girl1 (Telegram, on frame) | card 12 |
+| `12-mindly.jpg` | Mindly minimal SaaS hero | none visible (brand: Mindly) | card 13 |
+| `13-wizardz.jpg` | WizardZ agency bento services | none visible (brand: WizardZ) | card 14 |
+| `14-aeline.jpg` | Aeline AI consulting template | none visible (brand: Aeline) | card 15 |
 
 Original upload filenames (traceability): `aa59980…f9.jpg` (01),
 `9c136cd…07.jpg` (02), `fb06de4…1d.jpg` (03), `7439208…08.jpg` (04),
