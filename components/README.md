@@ -1,6 +1,6 @@
 # Zyqor Components
 
-14 detailed, reusable UI components, each with a live demo page that works the same on desktop and phone, plain HTML/CSS/JS (no framework, no build step), keyboard and touch support, `prefers-reduced-motion` handling and credits.
+15 detailed, reusable UI components, each with a live demo page that works the same on desktop and phone, plain HTML/CSS/JS (no framework, no build step), keyboard and touch support, `prefers-reduced-motion` handling and credits.
 
 **Live gallery:** https://zyqor-concepts.sites.tab.bot/components/
 
@@ -22,6 +22,7 @@ They were made after a study of current award-level sites (Awwwards Sites of the
 | 12 | [Quote carousel](quote-carousel/) | Native scroll-snap swipe, mouse drag with inertia, accessible autoplay with Pause; real quotes, no fake reviews. | WAI-ARIA carousel pattern; his no-fake-testimonials rule |
 | 13 | [Mega menu](mega-menu/) | Desktop mega panels with hover intent + keyboard; phone full-screen accordion sheet with focus trap. | ESR Bespoke (SOTD Oct 23 2026), Star Atlas |
 | 14 | [Footer with wordmark](footer-wordmark/) | Giant per-letter rising wordmark, Gmail-on-desktop / mailto-on-phone, copy email, local time, legal links. | Emotion Agency, Mana Yerba Mate; ayzz pattern G |
+| 15 | [Search expand](search-expand/) | Icon button expands into a search field; focus moves in on open, Esc closes and returns focus, instant under reduced motion. | Compact nav search on award sites; WAI-ARIA disclosure pattern |
 
 ## Rules every component follows
 

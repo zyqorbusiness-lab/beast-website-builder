@@ -329,6 +329,18 @@ python3 skills/build-spec-and-storyboard/scripts/contact-sheet.py work/<project>
   3+ laid-out sections with desktop and phone positions and layering, a scroll timeline, 4-8 storyboard frames, no
   lorem ipsum, no fake social proof. `node scripts/spec-lint.mjs SPEC.md [--json]`; exit 0 = READY, 1 = gaps.
 
+## Pre-build map (fill this in first)
+
+Before the full spec, fill in the one-page control sheet:
+[`PRE-BUILD-MAP.md`](PRE-BUILD-MAP.md) — sitemap, section/frame map, button
+map (every CTA, search and nav element with all states and touch equivalents),
+3D moment map (trigger, poster/reduced-motion fallback, weight budget), motion
+timeline, colour/type token lock, content + legal checklist, NORMAL / ADVANCED
+/ PREMIUM tier gates, and QA evidence slots. Its headings match the spec's ten
+sections, so `spec-lint.mjs` checks the map too, and the spec then expands it
+without re-deciding anything. Filled example (Halyard Arc):
+[`example/PRE-BUILD-MAP-example.md`](example/PRE-BUILD-MAP-example.md).
+
 ## Sources
 
 - Sujon Hoque's process rule, WhatsApp, 30 Oct 2026 2:31 PM IST (spec + storyboard before any work).

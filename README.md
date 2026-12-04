@@ -1,7 +1,7 @@
 # Beast Website Builder
 
 One free toolkit for designing and building premium websites with an AI coding
-agent: **43 design skills** that teach the craft, **14 production UI
+agent: **43 design skills** that teach the craft, **15 production UI
 components** you can drop in, **203 modern-web use-case guides with a search
 CLI** that keep the code current, and a **workflow** that ties them together
 with an evidence gate before anything ships.
@@ -53,8 +53,8 @@ CLI directly does not. Details in [guidance/VENDORED.json](guidance/VENDORED.jso
   [gravitas-thinking](skills/gravitas-thinking/) carries the working
   discipline with paste-ready adapters for Gemini, Claude, ChatGPT and other
   models.
-- **[components/](components/README.md)** - 14 reusable UI components
-  (magnetic button, split text, liquid glass card, sticky story, marquee,
+- **[components/](components/README.md)** - 15 reusable UI components
+  (magnetic button, expanding search, split text, liquid glass card, sticky story, marquee,
   cursor follower, image trail, preloader, page transition, pricing switcher,
   quote carousel, mega menu, footer wordmark, scroll-scrubbed 3D stage). Plain
   HTML/CSS/JS, no framework, no build step; keyboard and touch support,
@@ -99,7 +99,7 @@ was *not* tested. The full loop: [WORKFLOW.md](WORKFLOW.md).
 
 ## Honest scope
 
-- The 14 component demos are byte-equivalent to the live
+- 14 of the 15 component demos are byte-equivalent to the live
   [gallery](https://zyqor-portfolio.vercel.app/components/) with their shared
   assets re-homed into `_shared/`; run them locally with any static server
   (`npx serve components`).

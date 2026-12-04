@@ -18,7 +18,7 @@ coding agent. If you are that agent, read these first, in this order:
 
 - `skills/`: 43 self-contained design and build skills. Start with
   `skills/premium-website-playbook/`.
-- `components/`: 14 reusable UI components (plain HTML/CSS/JS, keyboard,
+- `components/`: 15 reusable UI components (plain HTML/CSS/JS, keyboard,
   touch, reduced motion handled). Start from one before writing from scratch.
 - `guidance/`: vendored Modern Web Guidance (Google, Apache-2.0). Query it
   before writing UI code: `npm run guidance -- search "<platform pattern>"`,

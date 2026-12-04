@@ -41,8 +41,9 @@ export function magnetic(el, opts = {}) {
     else st.raf = 0;
   };
   const kick = () => { if (!st.raf) st.raf = requestAnimationFrame(tick); };
+  const isDisabled = () => el.disabled === true || el.getAttribute('aria-disabled') === 'true';
   const onMove = (e) => {
-    if (reduced() || !fine()) return;
+    if (reduced() || !fine() || isDisabled()) return;
     const r = el.getBoundingClientRect();
     const cx = r.left + r.width / 2, cy = r.top + r.height / 2;
     const dx = e.clientX - cx, dy = e.clientY - cy;
@@ -50,9 +51,10 @@ export function magnetic(el, opts = {}) {
     if (Math.hypot(dx, dy) < zone) { st.inZone = true; st.tx = dx * o.strength; st.ty = dy * o.strength; kick(); }
     else if (st.inZone) { st.inZone = false; st.tx = 0; st.ty = 0; kick(); }
   };
-  const enter = (e) => { setFill(e.clientX, e.clientY); el.classList.add('is-in'); };
+  const enter = (e) => { if (isDisabled()) return; setFill(e.clientX, e.clientY); el.classList.add('is-in'); };
   const leave = (e) => { setFill(e.clientX, e.clientY); el.classList.remove('is-in', 'is-pressed'); };
   const down = (e) => {
+    if (isDisabled()) return;
     el.classList.add('is-pressed');
     if (e.pointerType !== 'mouse') { setFill(e.clientX, e.clientY); el.classList.add('is-in'); }
   };

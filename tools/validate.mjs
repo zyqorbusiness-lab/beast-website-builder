@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 // Structural self-check for this repo. Exit 1 on any failure.
 // Checks: root docs present (AGENTS.md included: coding agents read it first),
-// every skill has SKILL.md, all 14 components have
+// every skill has SKILL.md, all 15 components have
 // index.html + README.md, guidance provenance matches the vendored build,
 // every local file reference inside components resolves on disk, and no
 // leftover references to the source repo's site/ layout remain.
@@ -31,7 +31,7 @@ ok(`${skillOk}/${skills.length} skills have SKILL.md`);
 
 // 3. Components
 const comps = readdirSync(join(ROOT, 'components'), { withFileTypes: true }).filter(d => d.isDirectory() && d.name !== '_shared');
-if (comps.length !== 14) fail(`expected 14 components, found ${comps.length}`);
+if (comps.length !== 15) fail(`expected 15 components, found ${comps.length}`);
 for (const c of comps) {
   for (const f of ['index.html', 'README.md']) {
     if (!existsSync(join(ROOT, 'components', c.name, f))) fail(`components/${c.name}/${f} missing`);
