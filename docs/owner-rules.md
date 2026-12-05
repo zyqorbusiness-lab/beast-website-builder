@@ -72,3 +72,34 @@ Never make this repo private — all of the owner's agents use it.
 Say what was verified and what was not. Never declare a build "premium"
 yourself — the owner judges from screenshots and video. Report real
 shortfalls (render quality, missing captures, placeholder links) plainly.
+
+## 10. Deploy rule
+
+Never publish or deploy a site (Vercel or anywhere) without the owner's
+explicit say-so. Source code goes public on GitHub instead — the portfolio
+lives in `zyqorbusiness-lab/best-website-designer`. Local builds stay local
+until the owner decides.
+
+## 11. Source of truth
+
+For portfolio work, the base is the owner's own source
+(`best-website-designer` repo / live portfolio): his three.js/GSAP/Lenis
+scroll worlds, 13 Lab concepts, liquid-glass UI, real captures and links.
+Merge new polish into that base — do not rebuild from scratch and do not
+replace his real assets with typographic placeholders.
+
+## 12. Animation everywhere, researched and unique
+
+Every element animates: buttons, cards, links, nav, section transitions,
+scroll, hover, load — all smooth (Lenis + springs, 60 fps discipline).
+Research unique components/animations from the references, the 552
+breakdowns and the owner's source, and implement the best fits. Document
+each animation (what moves, how, what triggers it).
+
+## 13. Owner facts (use these, never placeholders)
+
+- Name: Sujon Hoque, Zyqor Studio, West Bengal, India
+- Email: zyqorbusiness@gmail.com
+- Instagram: @yoo_zyqor (not @zyqor_og)
+- GitHub: zyqorbusiness-lab
+- Pricing: $300 / quoted / up to $10k
