@@ -114,6 +114,44 @@ Say no, then offer one of these instead: a tint of the ink (secondary text, `--c
 the canvas (`--c-surface`), or the accent at reduced alpha for a background wash behind one element. Semantic colours
 (error, success) are allowed only as text and a small icon, desaturated (OKLCH chroma 0.10 or less), never as panels.
 
+### 2.5 Colour early: how top creators lock colour before 3D (researched, 2026-12-05)
+
+Full evidence: [`docs/how-the-best-start.md`](../../docs/how-the-best-start.md) §3.
+The pattern at the top is consistent: **palette from brand/product first,
+3D graded to match — never the reverse.**
+
+1. **Tone arrives with the brief.** Abeto (Igloo Inc, Awwwards Site of the
+   Year 2024) began designing only after moodboards "set the tone and
+   style". In Beast terms: the palette sentence (§3 step 1) is written in
+   the brief, before the spec's token tables.
+2. **One colour world, saturation as an event.** Igloo lives in one cold
+   range (blue-grey → snow white); the only saturated moment is the
+   chromatic-aberration flash in transitions, discovered in prototyping
+   and promoted into materials. Owner translation: one saturated colour
+   per screen; in 3D, one material owns the saturation.
+3. **Palette as shared data.** Bruno Simon (2025) drives every merged
+   geometry from one palette texture via UV mapping — the 3D twin of
+   "tokens by job in one `:root`". If DOM and scene disagree on colour,
+   one of them is reading a different source.
+4. **In 3D, colour = albedo × light × tone mapping.** Base colour is the
+   swatch hue; the look comes from image-based lighting (HDRI — "the
+   biggest leap in quality"), direct lights, and tone mapping as the last
+   step. Grade order: pick HDRI tint + key-light colour from the palette,
+   then choose the tone mapper (ACES Filmic = cinematic default; Khronos
+   Neutral preserves product albedo for product viz).
+5. **Pipeline discipline (wrong order = wrong colour):** visual textures
+   `SRGBColorSpace`, data maps (normal/roughness) linear; UI/screen
+   materials `toneMapped = false`; custom shaders output linear HDR and
+   let the renderer tone-map (or include the tonemapping/colorspace
+   chunks — never both). Write these four settings into the spec's hero
+   table ([`build-spec-and-storyboard`](../build-spec-and-storyboard/) §2.6).
+
+Sources (accessed 2026-12-05): Abeto, *Igloo Inc: Case Study*, Awwwards;
+Bruno Simon, *Bruno's Portfolio Case Study*, Awwwards; Laarpi, *WebGL for
+Designers*; three.js forum, *ShaderMaterial and Colormanagement*;
+*Three.js Course — Post-Processing, Tone Mapping, Color Management*.
+Techniques described; no palettes copied.
+
 ---
 
 ## 3. Procedure (step by step)
@@ -393,3 +431,11 @@ Then re-shoot the no-WebGL poster, because it still shows the old dark stage. Hi
 - W3C, WCAG 2.2: 1.4.1 Use of Color, 1.4.3 Contrast (Minimum), 1.4.6 Contrast (Enhanced), 1.4.11 Non-text Contrast, https://www.w3.org/TR/WCAG22/ ; relative luminance definition.
 - Awwwards Sites of the Year palettes as read on Oct 30 2026 (Lusion, Messenger, Lando Norris), summarised in `docs/how-top-designers-build-unique-sites.md`. Lando Norris's `#D2FF00` is shown there as an award palette; under this skill's rules it is the neon case and is not used.
 - @ayzz.thedesigner (Abdul Mutakabar Ayaz), public Instagram posts studied Oct 27 2026: the colourway-morph technique (pattern A), described, nothing copied.
+- Researched colour-early practice (accessed 2026-12-05), full write-up in
+  `docs/how-the-best-start.md` §3: Abeto, *Igloo Inc: Case Study*,
+  Awwwards (moodboard-first, one colour world, aberration as event);
+  Bruno Simon, *Bruno's Portfolio Case Study*, Awwwards (palette texture
+  via UV); Laarpi, *WebGL for Designers* (albedo/HDRI/tone mapping);
+  three.js forum, *ShaderMaterial and Colormanagement* (linear HDR +
+  renderer tone mapping); *Three.js Course — Post-Processing, Tone
+  Mapping, Color Management* (ACES vs Neutral, sRGB pipeline).

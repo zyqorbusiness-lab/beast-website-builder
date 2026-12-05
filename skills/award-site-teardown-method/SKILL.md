@@ -8,6 +8,8 @@ version: 1.0.0
 
 # Award-site teardown method
 
+> Route map: [docs/research-playbook.md](../../docs/research-playbook.md) ties this skill, the reference-research skill, the 552-site library and the taste profile into one step-by-step route for a new project.
+
 The best sites are the best textbook, if you read them properly. Reading properly means: **measure what is there,
 judge why it works, take the technique, leave everything that belongs to them.** A teardown that ends in "it has
 nice 3D" is wasted; a teardown that ends in "one object assembled by scroll, KTX2 textures, HUD type in the corners,

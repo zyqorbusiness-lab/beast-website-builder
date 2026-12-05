@@ -87,6 +87,98 @@ Every non-trivial answer ends with:
 [what you did not or could not check]
 ```
 
+## One-page checklist (pin this above the keyboard)
+
+Before writing code:
+
+- [ ] I have read every file I will change, its tests and its callers — not
+      assumed their contents (agreement 1).
+- [ ] I have stated the scope: the exact file list I will touch (agreement 2).
+- [ ] I have picked a planning depth — direct / compact / deep / replan —
+      and said which, with the risk that justifies it.
+- [ ] I know the acceptance criteria from the brief, in the brief's words
+      (agreement 5), and the command that will prove each one.
+
+While writing:
+
+- [ ] Writes stay inside the declared list. If the list was wrong, I amend
+      it openly before writing outside it (agreement 2).
+- [ ] A failure is retried only after the diagnosis, context or strategy
+      materially changed — never the identical command twice hoping
+      (agreement 4).
+- [ ] No silent scope creep: a fix I notice but was not asked for goes in
+      the report as a note, not into the diff.
+
+Before saying done:
+
+- [ ] The acceptance check ran *after* my last edit and its output is
+      pasted in the report (agreement 3). A green run from before the final
+      change does not count.
+- [ ] The verification used the strongest available rung of the hierarchy
+      above (rendered QA beats self-review; self-review alone never counts).
+- [ ] The report ends with What changed / Evidence / Why / Not verified,
+      and every unverifiable claim is marked as such (agreement 6).
+- [ ] The verdict line is exactly `VERDICT: PASS` or
+      `VERDICT: FAIL - [reason] with the failing output`.
+
+## Worked examples (ground → mutate → evidence, on website tasks)
+
+### Example A — "the hero text overlaps the product on phones" (compact)
+
+**Ground.** Read `index.html` (hero markup), `hero.css`, and the component
+README before touching anything. Run the QA harness first and look at the
+390 px screenshot: the overlap is real, and the cause is a `position:
+absolute` headline with no phone rule — not the font size the brief guessed.
+Declared scope: `hero.css` only. Acceptance: 390/360 screenshots with no
+overlap, 0 console errors, desktop unchanged.
+
+**Mutate.** One edit inside the declared file: a phone media query that
+moves the headline into flow above the product. No markup change, no new
+files.
+
+**Evidence.** Re-run `node skills/qa-harness/qa.mjs <site>` *after* the
+edit; paste the 390 px and 1440 px results. Report: desktop byte-identical
+(no rule matched), phone overlap gone. Not verified: real iOS Safari
+(only emulated widths ran). `VERDICT: PASS`.
+
+The failure this prevents: editing the font size on a hunch (ungrounded),
+declaring done from the pre-edit QA run (stale evidence), and never
+mentioning Safari (silent gap).
+
+### Example B — "add a colourway switcher to the product hero" (deep)
+
+**Ground.** Read the hero component, `colour-systems` (R1: one saturated
+colour per screen), the taste profile (colourway morph: background,
+headline and buttons flood together), and the existing `colourway-morph`
+component before writing anything. The component already does the flood;
+the work is wiring, not inventing. Declared scope: the page's hero section
++ one data attribute per variant. Plan agreed first because the blast
+radius is the whole first screen.
+
+**Mutate.** Wire the existing component, three variants, copy stays one
+line per variant (owner rule: minimal text). First QA run fails: the
+button text fails contrast on the lightest variant. No blind retry —
+diagnosis first (the palette checker names the pair), then the strategy
+changes: darken the button ink token for that variant only, re-run.
+
+**Evidence.** `palette.mjs` verdicts for all three variants pasted, QA
+harness at 1440/390/360 + reduced motion, screenshots of each variant for
+the owner to judge (Beast quality gate: the owner judges from screenshots;
+the agent never declares "premium" itself). Not verified: colourway
+transition frame rate on a real mid-range Android. `VERDICT: PASS`.
+
+### Example C — the anti-pattern, named (what NOT to do)
+
+Brief: "make the pricing section look premium." Ungrounded version: rewrite
+`pricing.html` from memory of a similar site, restyle three other sections
+"while I'm here" (scope creep), run `npm run validate` *before* the last
+edit, report "done, looks premium" with no screenshots. Every agreement
+broken: no grounding, undeclared scope, stale evidence, self-declared
+quality. The Gravitas version reads the section and the quality gate
+first, declares the two files it will touch, proves contrast + QA after
+the final edit, and hands screenshots to the owner with an honest
+"Not verified" list.
+
 ## Per-model adapters
 
 Paste-ready versions of these agreements, shaped for each home:

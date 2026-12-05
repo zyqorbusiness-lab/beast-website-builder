@@ -8,6 +8,8 @@ version: 1.2.0
 
 # Award-winning reference research
 
+> Route map: [docs/research-playbook.md](../../docs/research-playbook.md) ties this skill, the teardown method, the 552-site library and the taste profile into one step-by-step route for a new project.
+
 Sujon, 21 Nov 2026: references should come from Pinterest and the best award-winning websites - not only Awwwards,
 but every top award gallery - with Awwwards first: *"Sirf awwards website se nahi savi best best awards website"* and
 *"Awwward sabse best ga to a ak num par hona chahiye"* (Awwwards is the best, so it stays number one).
