@@ -15,10 +15,10 @@ test('tools/validate.mjs passes', () => {
   execFileSync(process.execPath, [join(ROOT, 'tools', 'validate.mjs')], { stdio: 'pipe' });
 });
 
-test('all 23 components have index.html, README.md and parseable JS', () => {
+test('all 28 components have index.html, README.md and parseable JS', () => {
   const comps = readdirSync(join(ROOT, 'components'), { withFileTypes: true })
     .filter(d => d.isDirectory() && d.name !== '_shared').map(d => d.name);
-  assert.equal(comps.length, 23);
+  assert.equal(comps.length, 28);
   for (const c of comps) {
     assert.ok(existsSync(join(ROOT, 'components', c, 'index.html')), `${c}/index.html`);
     assert.ok(existsSync(join(ROOT, 'components', c, 'README.md')), `${c}/README.md`);

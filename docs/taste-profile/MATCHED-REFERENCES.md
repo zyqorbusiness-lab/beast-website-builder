@@ -1,6 +1,6 @@
 # Taste-matched references (2026-12-04)
 
-114 live websites matched to the [Zyqor Taste Profile](TASTE-PROFILE.md):
+148 live websites matched to the [Zyqor Taste Profile](TASTE-PROFILE.md):
 clean, product-focused, animated hero/product, clear hierarchy. Full data in
 [matched-references.csv](matched-references.csv); deep cards for 15 of them
 in [deep-cards/index.md](deep-cards/index.md).
@@ -12,7 +12,8 @@ in [deep-cards/index.md](deep-cards/index.md).
 | 552-filter | 36 | breakdowns.csv scored for product/clean signals (552 → 511 ok → 175 product-gated → top 40), top 40 re-opened 2026-12-04, 4 weak/false positives dropped at merge (Noma letter page, Stripe Sessions conference, Dropbox Brand, Minimalissimo) |
 | new-search | 42 | Web search for ayzz-style product pages; every URL opened 2026-12-04 (43 collected, 1 duplicate of the 552 set removed) |
 | expansion-search | 36 | Second search round (bench ranks 41–50 judged + new angles: EV configurators, colourway product pages, DTC); every URL opened |
-| **Total** | **114** | Simple 86 · Advanced 27 · Premium 3D 1 (category labels per CSV; Simple/Advanced is structural judgment, motion not measured) |
+| taste-board-2 | 34 | Per-vertical search for the taste-board-2 image patterns (real-estate 6, finance SaaS 6, medical/health 6, travel 6, sports 4, food/drink 6); every URL opened 2026-12-04 (text fetch). Failed/blocked fetches dropped, not retried (Wise, Plaid, Monzo, Adyen unavailable; Booking.com, Tripadvisor, Strava blocked); 3 fetched-but-too-thin pages excluded (Redfin, Alo Yoga, Liquid Death). All marked Simple: text fetch cannot evidence Advanced/Premium motion, so none was claimed. Every row carries `visual:unverified` — glassmorphism/giant-type/marquee claims are not measurable from text |
+| **Total** | **148** | Simple 120 · Advanced 27 · Premium 3D 1 (category labels per CSV; Simple/Advanced is structural judgment, motion not measured) |
 
 Verification: text-fetch opens only. Visual cleanliness and animation
 quality were judged from page structure/text, not rendered screenshots or
