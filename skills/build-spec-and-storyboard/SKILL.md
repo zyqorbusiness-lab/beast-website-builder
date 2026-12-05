@@ -29,6 +29,46 @@ change; a built page is not. An hour on the spec saves a day of rebuilding, and 
 
 ---
 
+## 0. How the best sequence it (researched, 2026-12-05)
+
+Full evidence: [`docs/how-the-best-start.md`](../../docs/how-the-best-start.md).
+The documented order at Abeto (Igloo Inc, Awwwards Site of the Year 2024),
+Bruno Simon, Lusion, Active Theory and basement.studio is the same as this
+skill's — strategy and concept first, colour locked before modelling,
+structure as grey mockups/previs, then 3D and animation built live in the
+browser with performance measured during the build:
+
+- **Strategy is half the job at the top.** Active Theory's ECD spends
+  50–60% of his time on strategy/leadership; constraints are identified
+  "very early in the pitch or discovery process" and turned into the
+  creative idea. Bruno Simon fixed his no-client/no-deadline constraint
+  with a release date + public devlogs before building.
+- **Story before code.** Active Theory wrote the tale first ("The tech
+  had to serve that story, not decorate it"); jury-side, every winner
+  "started with one sentence, not a Figma file" (Hon Tran, Awwwards
+  juror). Awwwards weights Design 40% + Usability 30% + Creativity 20% +
+  Content 10% — fundamentals first, creativity budget spent where it
+  earns most.
+- **Colour arrives with the brief.** Abeto began designing only after
+  moodboards set tone/style; Bruno drives every merged geometry from one
+  palette texture. Palette before modelling — see
+  [`colour-systems`](../colour-systems/) and the new §2b there.
+- **Grey before final.** Abeto: grey mockups + untextured "previs"
+  animations to map journey/interactions "before we dive into execution".
+  basement.studio tested navigation in the 3D blockout and changed it
+  before dressing the scene. This is this skill's storyboard gate.
+- **Performance budget in the brief.** Target devices, frame rate,
+  maximum payload and "the one interaction that must never stutter" are
+  written into the creative brief; Abeto and basement measure FPS
+  continuously in the browser loop, not at the end.
+- **One clock.** Lenis driven from GSAP's ticker so scroll, DOM tweens
+  and shader uniforms share one tick ("buttery vs janky").
+
+Write these six into §1–§2 of every spec: the one-sentence concept, the
+signature moment, the cut list, the palette sentence, the performance
+budget, and the one-clock motion setup. If any is missing, the spec is
+not ready — the lint cannot catch a missing idea.
+
 ## 1. What "done" looks like for a spec
 
 A spec is done when **someone who has never seen the idea could build the same page from it**, without asking a single
@@ -344,6 +384,16 @@ without re-deciding anything. Filled example (Halyard Arc):
 ## Sources
 
 - Sujon Hoque's process rule, WhatsApp, 30 Oct 2026 2:31 PM IST (spec + storyboard before any work).
+- Researched process order (accessed 2026-12-05), full write-up in
+  [`docs/how-the-best-start.md`](../../docs/how-the-best-start.md): Abeto,
+  *Igloo Inc: Case Study*, Awwwards (moodboards → grey mockups → previs →
+  in-browser iteration); Bruno Simon, *Bruno's Portfolio Case Study*,
+  Awwwards (deadline + devlogs, Blender naming, palette texture); Active
+  Theory / Louis Ansa interview, Top Interactive Agencies (strategy share,
+  constraint-first discovery, story before code); Hon Tran, *How to Build
+  an Award-Winning Portfolio Site* (jury weights 40/30/20/10, one-sentence
+  concept, one-clock Lenis+GSAP); basement.studio, *New Digital HQ pt 1*
+  (tested navigation, CMS iteration, KTX).
 - The P041 Hotcoal Kitchen rebuilds, 30 Oct 2026 (repo commits d5dc6e0, 3486d98, 8cbdb89, 6caaecf) as the reason for
   the rule.
 - WCAG 2.2 contrast thresholds (4.5:1 body text, 3:1 large text and graphics): w3.org/TR/WCAG22.

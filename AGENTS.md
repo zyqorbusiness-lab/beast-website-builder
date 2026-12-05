@@ -18,12 +18,16 @@ coding agent. If you are that agent, read these first, in this order:
 
 - `skills/`: 46 self-contained design and build skills. Start with
   `skills/premium-website-playbook/`.
-- `components/`: 28 reusable UI components (plain HTML/CSS/JS, keyboard,
+- `components/`: 37 reusable UI components (plain HTML/CSS/JS, keyboard,
   touch, reduced motion handled). Start from one before writing from scratch.
 - `guidance/`: vendored Modern Web Guidance (Google, Apache-2.0). Query it
   before writing UI code: `npm run guidance -- search "<platform pattern>"`,
   and scan finished code with `npm run guidance -- legacy-scan <dir>`.
-- `library/`, `showcase/`: preserved concept library and showcase pages.
+- `library/`, `showcase/`: preserved concept library and showcase pages
+  (incl. `showcase/zyqor-portfolio/`, the owner's flagship site + 13 Lab
+  concepts).
+- `examples/`: framework starters (React + framer-motion) that mirror the
+  vanilla components for React projects.
 - `docs/`: design notes, integration map, QA checklist, case studies.
 - `tools/`, `tests/`: repo self-check (`npm run validate`) and smoke tests
   (`npm test`).
@@ -47,7 +51,9 @@ coding agent. If you are that agent, read these first, in this order:
 
 ## House rules
 
-- No paid dependencies; static files and Node >= 22 scripts only.
+- No paid dependencies. Static files and Node >= 22 scripts; the one free
+  npm dependency is framer-motion (MIT) for the React example in
+  `examples/react-framer-motion/` — static builds stay dependency-free.
 - Component demos reference shared assets relatively; do not move files
   without updating references (`npm run validate` checks them).
 - Licences: original work is MIT (Zyqor Studio); `guidance/` is Apache-2.0

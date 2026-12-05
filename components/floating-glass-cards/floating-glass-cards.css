@@ -27,7 +27,9 @@
   .fgc-card{background:var(--fgc-glass);-webkit-backdrop-filter:blur(14px) saturate(1.4);backdrop-filter:blur(14px) saturate(1.4)}
 }
 @media (prefers-reduced-transparency:reduce){
-  .fgc-card{background:var(--fgc-glass-solid);-webkit-backdrop-filter:none;backdrop-filter:none}
+  .fgc-card{background:var(--fgc-glass-solid);-webkit-backdrop-filter:none;backdrop-filter:none;
+    box-shadow:inset 0 1px 0 color-mix(in srgb,#fff 55%,var(--fgc-glass-solid)),0 2px 8px color-mix(in srgb,var(--fgc-ink) 14%,var(--fgc-glass-solid))}
+  .fgc-icon{background:color-mix(in srgb,var(--fgc-acc) 16%,var(--fgc-glass-solid))}
 }
 .fgc-card[data-pos="tl"]{top:20px;left:20px}
 .fgc-card[data-pos="tr"]{top:20px;right:20px}
@@ -75,3 +77,4 @@ a.fgc-card:focus-visible{outline:2px solid var(--fgc-acc);outline-offset:3px}
   padding:7px 10px;border-radius:999px;color:var(--fgc-soft)}
 .fgc-demo-note{color:var(--soft);max-width:62ch;margin:18px 0 0}
 @media (max-width:680px){.fgc-demo-tag{display:none}}
+@media (prefers-reduced-transparency:reduce){.fgc-demo-tag{background:var(--fgc-glass-solid)}}

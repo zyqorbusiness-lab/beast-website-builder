@@ -1,14 +1,36 @@
 ---
 name: client-delivery-kit
-description: The ready-to-send paperwork for selling and delivering a website to a real client - the brief form (questions to send before quoting), the price tiers (websites from $300, bigger packages up to $10k; what each tier includes is Sujon's to fill), a stage-by-stage timeline, the revision policy, message templates for quote, approval and launch, and the handover checklist (domain, hosting, credentials, credits, analytics, Search Console). Pairs with client-site-delivery-workflow, which covers the build process itself.
+description: The ready-to-send paperwork for selling and delivering a website to a real client - the brief form (questions to send before quoting), the price tiers (websites from $300, custom-quoted, up to $10k for a full scroll story; tier contents, payment split and revision counts are fill-in templates the owner confirms before first use), a stage-by-stage timeline, the revision policy, message templates for quote, approval and launch, and the handover checklist (domain, hosting, credentials, credits, analytics, Search Console). Pairs with client-site-delivery-workflow, which covers the build process itself.
 when_to_use: a lead says "interested" or "how much"; before quoting; before starting a client build; at launch; at handover; when a client asks for "one more change"
 license: MIT (text). Prices and tier contents belong to Zyqor Studio.
-version: 1.0.0
+version: 2.0.0
 ---
 
 # Client delivery kit
 
 > **Which skill when:** the paperwork we send the client lives here. The end-to-end build-and-ship process is [client-site-delivery-workflow](../client-site-delivery-workflow/); packaging a kit / zip / PDF for another AI agent is [kit-packaging-and-handoff](../kit-packaging-and-handoff/). Three different jobs, three skills.
+
+## Studio facts (use these exactly — never placeholders)
+
+| Fact | Value |
+|---|---|
+| Owner | Sujon Hoque |
+| Studio | Zyqor Studio |
+| Location | West Bengal, India |
+| Email | zyqorbusiness@gmail.com |
+| Instagram | @yoo_zyqor |
+| Pricing line | Websites start at **$300**, custom work is **quoted per project**, up to **$10k** for a full scroll story |
+| Working rule | Scope and price are agreed **in writing before work starts** (WhatsApp is fine) |
+
+Source: [`docs/owner-rules.md`](../../docs/owner-rules.md) section 13
+(owner facts, 2026-12-05). If any of these change, update that file
+first, then this table — never invent a contact detail, a testimonial,
+a client name or a result anywhere in this kit.
+
+**Owner-confirmation rule:** anything marked `OWNER TO CONFIRM` below is
+a fill-in template, not a commitment. Do not send it to a client until
+Sujon has filled/confirmed it once. After that, replace the marker with
+the confirmed value and delete the marker.
 
 [`client-site-delivery-workflow`](../client-site-delivery-workflow/) is *how* we build and ship a client site. This
 kit is *what we send the client* at each step: the forms, the prices, the dates, the rules for changes and the
@@ -83,27 +105,62 @@ For a structured brief file and checks, use `scripts/brief.mjs` in
 
 ## B. Price tiers
 
-The public line (used on calls and in the pitch): **"Websites start at $300, with bigger packages up to $10k."**
+The public line (used on calls and in the pitch): **"Websites start at $300, custom work is quoted per project, up to $10k for a full scroll story."**
 
-| Tier (working name) | Price | What it includes | Typical time |
+The three build levels are already defined in
+[`premium-tiers-normal-advanced-premium`](../premium-tiers-normal-advanced-premium/)
+(NORMAL $300 · ADVANCED $1,000 · PREMIUM $10,000 — Zyqor prices recorded
+28 Oct 2026). The table below maps those levels to client-facing tiers.
+The *suggested contents* column is drafted from that skill so Sujon can
+confirm or edit in one pass — **it is not a client commitment until he
+confirms it** (`OWNER TO CONFIRM`).
+
+| Tier (client-facing name) | Price | Suggested contents — OWNER TO CONFIRM before first quote | Typical time — OWNER TO CONFIRM |
 |---|---|---|---|
-| Starter | from $300 | TODO (Sujon): pages, copywriting yes/no, photos, forms, hosting help | TODO |
-| Business | TODO | TODO (Sujon) | TODO |
-| Premium | TODO | TODO (Sujon): custom design, scroll story, 3D/configurator? | TODO |
-| Flagship | up to $10k | TODO (Sujon) | TODO |
+| Starter (NORMAL) | from $300 | One strong page (or one section per page), one signature interaction, client's text polished, contact form, phone + desktop, basic Google setup (titles, sitemap, Search Console), launch on client's domain. Copy: client supplies, we polish. Photos: client's, edited. | ____ days from content received |
+| Business (ADVANCED) | $1,000 (confirm) | 3–5 section landing page, scroll-driven motion/3D tied to scroll or touch, details/spec section + CTA, forms/booking as scoped, copy written from the brief interview. | ____ days from content received |
+| Flagship (PREMIUM) | up to $10k | Full scroll story: detailed real model, cinematic scroll chapters, configurator/state change, copy written for them, all states designed, legal pages real. Everything custom-quoted after the brief. | ____ weeks from content received |
+| Custom | quoted per project | Anything outside the three tiers: quoted in writing after the brief, scope line (section H) agreed before work starts. | per quote |
 
-Until Sujon fills the TODOs: quote only "from $300" and "up to $10k", and say the exact price comes after the brief.
-Do not invent tier contents for a client.
+Until Sujon confirms the table: quote only "from $300", "quoted per
+project" and "up to $10k for a full scroll story", and say the exact
+price comes after the brief. Do not invent tier contents for a client.
 
-Things to decide per tier when filling it (so quotes never surprise anyone):
-- number of pages or sections; who writes the copy; who supplies photos;
-- custom design vs adapted layout; motion/3D level (see
-  [`premium-tiers-normal-advanced-premium`](../premium-tiers-normal-advanced-premium/) for what separates the levels);
-- forms, booking, ordering, payments; languages;
-- revision rounds included (section D); launch support and how long after launch fixes are free;
-- what is NOT included (domain fee, hosting fees, paid plugins, stock photos, ongoing edits) and the hourly or
-  per-change rate for extras;
-- payment terms (for example deposit before start, balance before launch): TODO (Sujon).
+Per-tier decisions Sujon confirms once (so quotes never surprise anyone).
+Write the confirmed answer in the table above and delete this list's
+`OWNER TO CONFIRM` markers as you go:
+
+- [ ] Pages/sections per tier: Starter ____ · Business ____ · Flagship ____
+- [ ] Copywriting: Starter client-supplies/polish? ____ · Business written from interview? ____ · Flagship fully written? ____
+- [ ] Photos: client-supplied edited / licensed stock credited / shoot — per tier: ____
+- [ ] Custom design vs adapted layout per tier: ____
+- [ ] Motion/3D level per tier (per [`premium-tiers-normal-advanced-premium`](../premium-tiers-normal-advanced-premium/) section 2): ____
+- [ ] Features per tier (forms, booking, ordering, payments, languages): ____
+- [ ] Revision rounds included per tier (section D): ____
+- [ ] Free-fix period after launch per tier (section D, item 5): ____ days
+- [ ] NOT included (always): domain fee, hosting fees, paid plugins/tools, stock-photo licences beyond the agreed set, ongoing edits after launch
+- [ ] Rate for extras (hourly or per change): $____ — OWNER TO CONFIRM
+- [ ] Payment terms structure (see below): OWNER TO CONFIRM
+
+### Payment terms (structure — OWNER TO CONFIRM the split)
+
+The structure is fixed; only the percentages/amounts are Sujon's to set.
+Fill once, then use the same split in every quote (section H):
+
+```
+Payment: {__}% deposit before work starts · {__}% on storyboard approval ·
+balance before launch. Work starts after the deposit and the written OK
+on scope + price. Domain/hosting fees are paid by the client directly to
+the provider, in the client's name — never through the studio.
+Accepted methods: {OWNER TO CONFIRM: e.g. UPI / bank transfer / other}.
+Invoice/receipt: {OWNER TO CONFIRM: what the client receives, and when}.
+Late-payment pause rule: {OWNER TO CONFIRM: e.g. work pauses until the
+stage payment clears; dates shift by the pause length}.
+```
+
+Never start work on a verbal "yes" with no deposit rule agreed, and
+never hold a client's domain/hosting as payment leverage — the client
+owns everything from day one (ground rules above).
 
 Quote message template:
 
@@ -139,7 +196,7 @@ date the same day.
 
 Put this in the quote. Clients accept limits that were clear from day one; they fight limits that appear at the end.
 
-1. **Included rounds:** TODO (Sujon), suggested default: one round on the storyboard, one round on the preview.
+1. **Included rounds:** OWNER TO CONFIRM per tier (section B checklist). Suggested default until confirmed: one round on the storyboard, one round on the preview. Write the confirmed count into every quote — never quote "unlimited changes".
 2. **A round is one list.** The client sends all changes for that stage in one message (or one shared doc). Changes
    sent one by one over several days count as several rounds.
 3. **What counts as a revision:** changes inside the approved spec: text edits, swapping photos, colour tweaks within
@@ -147,7 +204,7 @@ Put this in the quote. Clients accept limits that were clear from day one; they 
 4. **What is new scope** (quoted separately before doing it): new pages or sections, new features (booking, shop,
    languages), a different design direction after the storyboard was approved, new photo shoots.
 5. **Our mistakes are never a revision.** Bugs, broken links, phone layout problems, anything failing the QA checklist
-   are fixed free, any time during the project and for TODO (Sujon) days after launch.
+   are fixed free, any time during the project and for ____ days after launch (OWNER TO CONFIRM the day count per tier, section B; until confirmed, write the agreed count into the quote's scope line, section H).
 6. **Turnaround:** we reply to a change list within 1 working day with what will change and by when.
 7. **Approval in writing.** "OK" on WhatsApp is enough. The approved storyboard and preview are the reference for any
    later question.
@@ -224,7 +281,7 @@ step. Not to sell.
 | 1-5 | let them talk about the business | "Tell me about the business: what do people come to you for most?" |
 | 5-8 | the site's job | "When someone finds you on Google, what should they do next: call, book, come in?" |
 | 8-11 | what they have | "Do you have a logo and photos of your work? A domain name already?" |
-| 11-13 | budget and timing, plainly | "Websites start at $300, bigger packages go up to $10k. Where would you like to be in that range? When do you need it live?" |
+| 11-13 | budget and timing, plainly | "Websites start at $300, custom work is quoted per project, and a full scroll story goes up to $10k. Where would you like to be in that range? When do you need it live?" |
 | 13-15 | next step with a date | "I'll send you a short form and a quote by {day}. If it looks right, I'll show you design pictures before I build anything." |
 
 After the call, within the hour: write the answers into the brief, send the form for the rest, and put the quote date in
@@ -255,7 +312,10 @@ phone and desktop versions; basic Google setup (titles, sitemap, Search Console)
 {n} rounds of changes as described; free fixes for {n} days after launch.
 Not included: domain and hosting fees (in your name), {paid tools}, new pages or features after design approval
 (quoted separately), ongoing content updates after launch ({rate}).
-Price: ${price}. Payment: TODO (Sujon). Timeline: about {n} days from receiving your logo, photos and texts.
+Price: ${price}. Payment: {confirmed split from section B — OWNER TO CONFIRM until filled}.
+Timeline: about {n} days from receiving your logo, photos and texts.
+Scope and price agreed in writing before work starts — reply OK to confirm.
+Zyqor Studio · Sujon Hoque · zyqorbusiness@gmail.com · Instagram @yoo_zyqor
 ```
 
 ## I. After launch (the part that brings referrals)
@@ -287,9 +347,30 @@ Price: ${price}. Payment: TODO (Sujon). Timeline: about {n} days from receiving 
 
 - `templates/brief-form.md`: the full brief form, printable, for a call or to send as a file.
 
+## Owner confirmation checklist (do once, then delete this section)
+
+Everything in this kit is ready to send except the items below. Sujon
+confirms each once; an agent then writes the confirmed value into
+section B/D/H and removes the `OWNER TO CONFIRM` markers. Until then,
+quotes use only "from $300 / quoted per project / up to $10k" and the
+exact price after the brief.
+
+- [ ] Tier contents + typical times (section B table)
+- [ ] Business tier price ($1,000 from the tiers skill — confirm or change)
+- [ ] Payment split, accepted methods, invoice/receipt, late-payment pause rule (section B)
+- [ ] Revision rounds per tier + free-fix days after launch (sections B, D)
+- [ ] Rate for extras / new-scope changes (sections B, D)
+
+No testimonials, client names or results appear in this kit, and none
+may be added unless they are real, current and quotable with the
+client's permission (ground rules at the top).
+
 ## Sources
 
-- Zyqor Studio's pricing line (calls script, Oct 2026): "Websites start at $300, with bigger packages up to $10k".
-  Tier contents: TODO (Sujon).
+- Owner facts: [`docs/owner-rules.md`](../../docs/owner-rules.md) section 13 (2026-12-05) — Sujon Hoque, Zyqor Studio,
+  West Bengal India; zyqorbusiness@gmail.com; Instagram @yoo_zyqor; pricing $300 / quoted / up to $10k.
+- Tier levels and prices: [`premium-tiers-normal-advanced-premium`](../premium-tiers-normal-advanced-premium/)
+  (NORMAL $300 · ADVANCED $1,000 · PREMIUM $10,000, recorded 28 Oct 2026) — suggested contents in section B are drafted
+  from its section 2 specs and await owner confirmation.
 - The build and handover process: [`client-site-delivery-workflow`](../client-site-delivery-workflow/).
 - Search Console verification and sitemaps: Google Search Central documentation (developers.google.com/search).

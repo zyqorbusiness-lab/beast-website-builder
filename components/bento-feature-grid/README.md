@@ -60,7 +60,12 @@ To use it, copy `bento-feature-grid.js` and `bento-feature-grid.css`. Everything
 - Keyboard: Tab reaches linked cards in order; Enter follows the link. There is no custom key handling.
 - Phone (680px and under): the grid stacks to a single column; nothing is removed. At 900px and under it uses two columns.
 - Touch: the whole linked card is the tap target; the "more" row keeps a 44px minimum height.
+- prefers-reduced-transparency: cards become fully solid (opaque surface, solid hairline, no translucent top highlight), so text contrast never depends on what sits behind the grid.
 - Demo data: Loopwise is a fictional brand; the copy is sample content.
+
+## Why this tech
+
+CSS grid does the layout (mixed spans, responsive collapse) and CSS transitions do the reveal; JS is only an IntersectionObserver adding one class. No JS layout or animation loop — the grid is the best tool for a grid.
 
 ## Animation
 
