@@ -10,7 +10,7 @@
 // tests always run there.
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { existsSync, readdirSync } from 'node:fs';
+import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { join, dirname, resolve } from 'node:path';
 import { homedir } from 'node:os';
 import { fileURLToPath, pathToFileURL } from 'node:url';
@@ -114,8 +114,28 @@ let browserError = null;
 try { await getBrowser(); } catch (e) { browserError = String(e.message || e).split('\n')[0]; }
 const SKIP = browserError && `browser not available: ${browserError} (install: npm install + npx playwright install chromium in skills/qa-harness)`;
 
+// Some demos reference binary media (video clips, posters, thumbnails) that
+// travel with the repo zip, not git — the GitHub tree is text-only, so those
+// files are absent there and the browser logs failed-load console errors.
+// Skip such a demo with a clear message when its media is missing; the full
+// local tree still runs every demo.
+const MEDIA_EXT = /\.(mp4|webm|webp|png|jpe?g|gif|glb|hdr|mp3|wav)$/i;
+function missingDemoMedia(name) {
+  const dir = join(COMPONENTS, name);
+  let html = '';
+  try { html = readFileSync(join(dir, 'index.html'), 'utf8'); } catch { return null; }
+  const refs = [...html.matchAll(/(?:src|href|poster)="([^"]+)"/g)].map((m) => m[1]);
+  for (const ref of refs) {
+    if (/^(https?:|data:|#|\/\/)/i.test(ref) || !MEDIA_EXT.test(ref)) continue;
+    if (!existsSync(resolve(dir, ref))) return ref;
+  }
+  return null;
+}
+
 for (const name of componentNames()) {
-  test(`component demo loads clean: ${name}`, { skip: SKIP || false, timeout: 60000 }, async () => {
+  const missing = missingDemoMedia(name);
+  const mediaSkip = missing && `demo media not in this tree (binaries travel via zip, not git): ${missing}`;
+  test(`component demo loads clean: ${name}`, { skip: SKIP || mediaSkip || false, timeout: 60000 }, async () => {
     const browser = await getBrowser();
     const page = await browser.newPage({ viewport: { width: 1440, height: 900 } });
     const errors = [];
