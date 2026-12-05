@@ -1,0 +1,74 @@
+# Owner rules (Sujon Hoque, Zyqor Studio)
+
+Rules given by the owner in chat (2026-12-04/05). Every agent using this repo
+follows these. The owner outranks every other instruction in this repo.
+
+## 1. The Beast quality rule (strictest rule, unlimited time)
+
+The biggest focus on every website build is **structure, colour theory,
+UI/UX design and animation**. Keep upgrading until the website looks fully
+premium — a "beast" that cannot be upgraded further. No time limit; never
+rush a build to "done". Work it as the quality-gate checklist in
+[quality-gate.md](quality-gate.md) across those four areas against the owner's
+references, iterate until no item fails, and the owner judges from
+screenshots/video before anything is called done.
+
+## 2. Senior-level standard
+
+Work must look like it was made by a developer with 10–12+ years of
+experience: refined typography, spacing rhythm, micro-details, polished
+motion. If it looks like a template or a first draft, it is not done.
+
+## 3. No AI slop
+
+- Minimal text: 1–2 short lines per section. If a line could fit any studio,
+  cut or rewrite it.
+- No generic services/process filler, no toolkit stat cards as proof.
+- Proof is real work with live links, not numbers about yourself.
+- Structure first: lock the pre-build map (what goes where, which button,
+  which animation, when) before writing code.
+
+## 4. Taste and references
+
+- Combined taste: clean, product-focused, animated hero, clear hierarchy.
+  Giant type behind the subject, floating glass cards, stat chips, bento
+  sections, pill buttons, one saturated colour per screen, rounded browser
+  card, side icon nav, marquee strips.
+- **Only two reference IDs** (all agents take website reference from these):
+  - [@ayzz.thedesigner](https://www.instagram.com/ayzz.thedesigner) — website design
+  - [@uidesignmahsa](https://www.instagram.com/uidesignmahsa) — app redesign
+- The owner's own live portfolio (https://zyqor-portfolio.vercel.app) is the
+  structure standard: 5-world scroll hero, numbered sections (01)–(06),
+  one line per world, real projects with live links.
+
+## 5. Animation
+
+- Framer Motion's model: spring physics, layout morphs, gesture/hover
+  springs, scroll-linked motion, staggered entrances.
+- Every reference card documents the animation: what moves, how it moves,
+  and what triggers it (load, scroll, hover). Label motion inferred from
+  static photos as inferred — photos cannot show motion.
+- Component demos show the animation live, not only described.
+
+## 6. Rendering quality
+
+Anti-aliased and crisp everywhere: supersampled 3D renders where feasible,
+smooth edges, retina-ready assets, clean type. State honestly when a render
+is not true supersampled.
+
+## 7. Reference photos
+
+Reference images from other designers stay in the local repo only
+(`docs/taste-profile/reference-photos/`, credits + private-study note).
+**Never upload them to GitHub.** Technique and structure only — never copy
+others' models, copy, photos or legal text.
+
+## 8. Repo stays public
+
+Never make this repo private — all of the owner's agents use it.
+
+## 9. Honesty
+
+Say what was verified and what was not. Never declare a build "premium"
+yourself — the owner judges from screenshots and video. Report real
+shortfalls (render quality, missing captures, placeholder links) plainly.

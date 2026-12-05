@@ -2,6 +2,9 @@
 
 Everything in `docs/`, linked so nothing is orphaned.
 
+## Owner rules
+- [owner-rules.md](owner-rules.md) — the owner's rules from chat: Beast quality rule, senior-level standard, no AI slop, taste + two reference IDs, animation documentation, photos local-only, repo stays public
+
 ## Taste profile (2026-12-04)
 - [taste-profile/TASTE-PROFILE.md](taste-profile/TASTE-PROFILE.md) — the owner's taste: clean, product-focused, animated hero, clear hierarchy
 - [taste-profile/taste-board-2.md](taste-profile/taste-board-2.md) — 14 owner-sent reference images analysed (15 cards, technique + inferred animation)
