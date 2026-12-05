@@ -59,8 +59,13 @@ To use it, copy `stat-chips-row.js` and `stat-chips-row.css`. Everything else is
 - Each chip carries its final value in `data-value` (plus optional `data-prefix`, `data-suffix`, `data-decimals`). The visible number in the HTML is the final value, so the row is correct with JS off or failed.
 - Accessibility: the animated number and label are wrapped in `aria-hidden`; a visually hidden `.scr-sr` span holds the final value as plain text, so screen readers hear the finished number, never the count.
 - Keyboard and touch: nothing interactive, nothing to tap.
+- prefers-reduced-transparency: dividers and avatar rings become fully solid (no alpha-blended hairlines), so the row reads the same on any background.
 - Phone (680px and under): chips form a two by two grid with hairlines on top; the cluster wraps above them.
 - Demo data: Brightpath Tutoring is a fictional brand and every number in the demo is example data, not a real claim.
+
+## Why this tech
+
+JS counts the numbers (`requestAnimationFrame` + ease-out cubic) because text content cannot be animated by CSS; CSS does the layout, dividers and avatar pop. The final values live in the HTML, so the row is correct even with JS off.
 
 ## Animation
 

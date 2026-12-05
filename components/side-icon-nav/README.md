@@ -62,6 +62,10 @@ To use it, copy `side-icon-nav.js` and `side-icon-nav.css`. Everything else is t
 - Touch: every item is at least 44px, with a short press scale and safe-area padding in the phone bar.
 - Demo data: Fernline is a fictional brand; all panel content is example data.
 
+## Why this tech
+
+CSS transitions slide the indicator and fade panels (one transform, compositor-run); JS only measures the active button and manages roving tabindex/panel state. A JS animation loop would be strictly heavier for a single sliding pill.
+
 ## Animation
 
 - Active indicator (click, tap or arrow key): a pill behind the active button slides to the newly active item over 0.32s with the house ease-out curve `cubic-bezier(.16,1,.3,1)`. JS measures the target button (`offsetLeft` / `offsetTop` / size) and sets one `transform: translate(...)`, so the same code slides vertically in the rail and horizontally in the phone bar. On load and on window resize the indicator is placed instantly, with no slide.

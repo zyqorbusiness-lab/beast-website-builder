@@ -54,12 +54,16 @@ To use it, copy `floating-glass-cards.js` and `floating-glass-cards.css`. Everyt
 
 ## Behaviour (desktop, phone, keyboard, reduced motion)
 
-- Two to four glass cards sit at the corners of a hero stage. The glass uses `backdrop-filter` blur and saturate, with a solid `color-mix` fallback where backdrop filter is unsupported or reduced transparency is requested.
+- Two to four glass cards sit at the corners of a hero stage. The glass uses `backdrop-filter` blur and saturate, with a solid `color-mix` fallback where backdrop filter is unsupported or reduced transparency is requested (`prefers-reduced-transparency: reduce` removes the blur and uses the solid surface for the card, its icon chip and its shadow).
 - Cards can be plain `<article>` elements or real links. Link cards get a visible focus outline and a 44px minimum height.
 - Keyboard: Tab reaches link cards; Enter follows the link. Plain article cards are not focusable, by design.
 - Phone (680px and under): the cards leave the stage and stack in normal flow below it, in reading order. Nothing overlaps.
 - Touch: parallax is off on coarse pointers; the entrance still runs once on load.
 - Demo data: Fernline Gardens is a fictional brand; every figure in the demo is example data.
+
+## Why this tech
+
+CSS does the glass (`backdrop-filter`), entrance and float loop — all compositor work; JS adds only optional pointer parallax via two CSS variables. WebGL would be heavier and blurrier for frosted cards, so native backdrop blur wins.
 
 ## Animation
 

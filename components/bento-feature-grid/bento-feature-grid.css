@@ -65,6 +65,14 @@ a.bfg-card:focus-visible{outline:2px solid var(--bfg-acc);outline-offset:2px}
   .bfg-js .bfg-card{opacity:1;transform:none;transition:none}
   .bfg-art,.bfg-more .icon{transition:none}
 }
+/* reduced transparency: fully solid cards — opaque surface, solid hairline,
+   no translucent top highlight, so text contrast never depends on what is
+   behind the grid. */
+@media (prefers-reduced-transparency:reduce){
+  .bfg{--bfg-surface:var(--bfg-bg);--bfg-line:color-mix(in srgb,var(--bfg-ink) 28%,var(--bfg-bg))}
+  .bfg-card{box-shadow:none}
+  .bfg-card.is-accent{box-shadow:none}
+}
 
 /* demo page only */
 .bfg-demo-note{color:var(--soft);max-width:62ch;margin:18px 0 0}

@@ -67,6 +67,10 @@ To use it, copy `floating-ui-carousel.js` and `floating-ui-carousel.css`. Everyt
 - Phone (680px and under): the row flattens (900px perspective, 14deg and 20deg turns, centre card 82 percent wide) and stays swipeable with no page overflow.
 - Demo data: Petal Metrics is a fictional brand; every number on the cards is example data and each card carries an "Example" tag.
 
+## Why this tech
+
+CSS 3D transforms do the geometry (perspective, rotateY, scale per `data-pos` slot) and the 520ms glide; JS only assigns offsets and handles input/accessibility. WebGL would add a render loop and break text selection and focus for zero visual gain at this depth.
+
 ## Animation
 
 - Card change (trigger: button, dot, key, swipe or side-card click): every card glides to its new slot over 520ms with the house ease-out curve `cubic-bezier(.16,1,.3,1)`, moving with translateX, rotateY and scale together, so the row visibly turns in 3D. Opacity fades on the same 520ms timing. Centre slot: no transform; one step out: translateX 64 percent, rotateY 26deg, scale 0.86; two steps out: translateX 116 percent, rotateY 36deg, scale 0.72 (phone values are flatter, see Behaviour).

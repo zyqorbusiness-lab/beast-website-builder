@@ -103,3 +103,18 @@ each animation (what moves, how, what triggers it).
 - Instagram: @yoo_zyqor (not @zyqor_og)
 - GitHub: zyqorbusiness-lab
 - Pricing: $300 / quoted / up to $10k
+
+## 14. Best tool for each job
+
+"Jahan par jo best rahega wahi use karega" — for every element, use
+whichever tool does it best. If CSS does it best, use CSS. If JavaScript
+or another language/library does it better, use that. If combining two
+does it better, combine them. No single-code habit: choose per element by
+fit and quality, never by habit.
+
+In practice in this repo: CSS for layout, colour and simple state;
+vanilla spring engine for static-site motion; framer-motion where a
+project is React (see `examples/react-framer-motion/`); the `motion`
+package as the vanilla build of the same library for static sites;
+three.js/GSAP/Lenis where 3D, timelines or smooth scroll win. Every
+component README states why its tech was chosen for that element.

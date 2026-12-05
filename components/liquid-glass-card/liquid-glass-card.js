@@ -1,7 +1,11 @@
 /* liquid-glass-card.js: Zyqor Components (MIT). No dependencies.
    Enhances .lg cards: injects one shared SVG displacement filter (real edge refraction in Chromium,
    a clean frosted blur everywhere else), a specular highlight that follows the pointer, a gentle tilt,
-   and optional dragging ([data-lg-drag]) so you can watch the background bend through the glass. */
+   and optional dragging ([data-lg-drag]) so you can watch the background bend through the glass.
+   Tilt depth is tunable per card with the CSS variables --lg-tilt-x /
+   --lg-tilt-y (degrees, defaults 7 / 9). liquidGlass(el) returns
+   { destroy() } that removes every listener it added and resets the
+   motion variables. */
 const fine = () => matchMedia('(hover:hover) and (pointer:fine)').matches;
 const reduced = () => matchMedia('(prefers-reduced-motion:reduce)').matches;
 let filterMade = false;
@@ -30,20 +34,33 @@ function makeFilter() {
   document.documentElement.classList.toggle('lg-refract', ok);
 }
 
+const tiltMax = (el, name, fallback) => {
+  const v = parseFloat(getComputedStyle(el).getPropertyValue(name));
+  return Number.isFinite(v) ? v : fallback;
+};
+
 export function liquidGlass(el) {
   makeFilter();
+  const cleanups = [];
+  const on = (target, type, fn, options) => {
+    target.addEventListener(type, fn, options);
+    cleanups.push(() => target.removeEventListener(type, fn, options));
+  };
   const s = { tx: 0, ty: 0, raf: 0 };
   const set = (e) => {
     const r = el.getBoundingClientRect(); const px = (e.clientX - r.left) / r.width, py = (e.clientY - r.top) / r.height;
     el.style.setProperty('--lg-mx', (px * 100).toFixed(1) + '%'); el.style.setProperty('--lg-my', (py * 100).toFixed(1) + '%');
-    if (!reduced() && fine() && !el.hasAttribute('data-lg-flat')) { el.style.setProperty('--lg-rx', ((0.5 - py) * 7).toFixed(2) + 'deg'); el.style.setProperty('--lg-ry', ((px - 0.5) * 9).toFixed(2) + 'deg'); }
+    if (!reduced() && fine() && !el.hasAttribute('data-lg-flat')) {
+      el.style.setProperty('--lg-rx', ((0.5 - py) * tiltMax(el, '--lg-tilt-x', 7)).toFixed(2) + 'deg');
+      el.style.setProperty('--lg-ry', ((px - 0.5) * tiltMax(el, '--lg-tilt-y', 9)).toFixed(2) + 'deg');
+    }
   };
-  el.addEventListener('pointermove', set, { passive: true });
-  el.addEventListener('pointerleave', () => { el.style.setProperty('--lg-rx', '0deg'); el.style.setProperty('--lg-ry', '0deg'); });
+  on(el, 'pointermove', set, { passive: true });
+  on(el, 'pointerleave', () => { el.style.setProperty('--lg-rx', '0deg'); el.style.setProperty('--lg-ry', '0deg'); });
   if (el.hasAttribute('data-lg-drag')) {
     let d = null;
-    el.addEventListener('pointerdown', (e) => { if (e.target.closest('a,button,input')) return; d = { x: e.clientX - s.tx, y: e.clientY - s.ty, id: e.pointerId }; el.setPointerCapture(e.pointerId); el.classList.add('is-drag'); });
-    el.addEventListener('pointermove', (e) => {
+    on(el, 'pointerdown', (e) => { if (e.target.closest('a,button,input')) return; d = { x: e.clientX - s.tx, y: e.clientY - s.ty, id: e.pointerId }; el.setPointerCapture(e.pointerId); el.classList.add('is-drag'); });
+    on(el, 'pointermove', (e) => {
       if (!d || e.pointerId !== d.id) return;
       const box = (el.offsetParent || document.body).getBoundingClientRect(), r = el.getBoundingClientRect();
       const minX = box.left - (r.left - s.tx), maxX = box.right - (r.right - s.tx), minY = box.top - (r.top - s.ty), maxY = box.bottom - (r.bottom - s.ty);
@@ -51,12 +68,20 @@ export function liquidGlass(el) {
       el.style.setProperty('--lg-dx', s.tx + 'px'); el.style.setProperty('--lg-dy', s.ty + 'px');
     });
     const end = () => { d = null; el.classList.remove('is-drag'); };
-    el.addEventListener('pointerup', end); el.addEventListener('pointercancel', end);
-    el.addEventListener('keydown', (e) => { const k = { ArrowLeft: [-16, 0], ArrowRight: [16, 0], ArrowUp: [0, -16], ArrowDown: [0, 16] }[e.key]; if (!k || e.target !== el) return; e.preventDefault(); s.tx += k[0]; s.ty += k[1]; el.style.setProperty('--lg-dx', s.tx + 'px'); el.style.setProperty('--lg-dy', s.ty + 'px'); });
+    on(el, 'pointerup', end); on(el, 'pointercancel', end);
+    on(el, 'keydown', (e) => { const k = { ArrowLeft: [-16, 0], ArrowRight: [16, 0], ArrowUp: [0, -16], ArrowDown: [0, 16] }[e.key]; if (!k || e.target !== el) return; e.preventDefault(); s.tx += k[0]; s.ty += k[1]; el.style.setProperty('--lg-dx', s.tx + 'px'); el.style.setProperty('--lg-dy', s.ty + 'px'); });
   }
-  return el;
+  return {
+    el,
+    destroy() {
+      cleanups.forEach((fn) => fn());
+      el.classList.remove('is-drag');
+      ['--lg-mx', '--lg-my', '--lg-rx', '--lg-ry', '--lg-dx', '--lg-dy'].forEach((v) => el.style.removeProperty(v));
+      if (el.__lg) delete el.__lg;
+    },
+  };
 }
 if (typeof document !== 'undefined') {
-  const init = () => document.querySelectorAll('.lg').forEach((el) => { if (!el.__lg) { el.__lg = 1; liquidGlass(el); } });
+  const init = () => document.querySelectorAll('.lg').forEach((el) => { if (!el.__lg) { el.__lg = liquidGlass(el); } });
   document.readyState === 'loading' ? document.addEventListener('DOMContentLoaded', init) : init();
 }

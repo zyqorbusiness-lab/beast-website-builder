@@ -2,13 +2,16 @@
    A dot that tracks the pointer exactly and a ring that follows with a soft lag (lerp 0.16).
    Context: [data-cursor="View"] grows the ring and shows the word; [data-cursor-stick] makes the ring wrap the element;
    [data-cursor-hide] hides it (videos, canvases that draw their own). Only on mouse/trackpad; never on touch.
-   Keyboard users are untouched (no focus is moved). Idle frames stop the loop. */
+   Keyboard users are untouched (no focus is moved). Idle frames stop the loop.
+   The native cursor stays visible by default (hideNative: false) so the
+   follower reads as an accent ring around the real pointer; pass
+   hideNative: true only when the design truly replaces the cursor. */
 const fine = () => matchMedia('(hover:hover) and (pointer:fine)').matches;
 const reduced = () => matchMedia('(prefers-reduced-motion:reduce)').matches;
 
 export function cursorFollower(opts = {}) {
   if (!fine()) return null;
-  const o = { lerp: reduced() ? 1 : 0.16, hideNative: true, ...opts };
+  const o = { lerp: reduced() ? 1 : 0.16, hideNative: false, ...opts };
   const root = document.createElement('div'); root.className = 'cf'; root.setAttribute('aria-hidden', 'true');
   root.innerHTML = '<div class="cf-ring"><span class="cf-label"></span></div><div class="cf-dot"></div>';
   document.body.append(root);
@@ -42,12 +45,21 @@ export function cursorFollower(opts = {}) {
   const over = (e) => { if (e.pointerType === 'mouse') { setState(e.target); kick(); } };
   const down = () => root.classList.add('is-down'), up = () => root.classList.remove('is-down');
   const leaveWin = () => { root.classList.remove('is-on'); s.shown = false; };
+  const onScroll = () => { if (s.stick) kick(); };
   addEventListener('pointermove', move, { passive: true });
   document.addEventListener('pointerover', over, { passive: true });
   addEventListener('pointerdown', down); addEventListener('pointerup', up);
   document.documentElement.addEventListener('pointerleave', leaveWin);
-  addEventListener('scroll', () => { if (s.stick) kick(); }, { passive: true });
-  return { el: root, destroy() { removeEventListener('pointermove', move); document.removeEventListener('pointerover', over); root.remove(); document.documentElement.classList.remove('cf-native-off'); } };
+  addEventListener('scroll', onScroll, { passive: true });
+  return { el: root, destroy() {
+    if (s.raf) cancelAnimationFrame(s.raf); s.raf = 0;
+    removeEventListener('pointermove', move);
+    document.removeEventListener('pointerover', over);
+    removeEventListener('pointerdown', down); removeEventListener('pointerup', up);
+    document.documentElement.removeEventListener('pointerleave', leaveWin);
+    removeEventListener('scroll', onScroll);
+    root.remove(); document.documentElement.classList.remove('cf-native-off');
+  } };
 }
 
 if (typeof document !== 'undefined' && document.currentScript === null) {

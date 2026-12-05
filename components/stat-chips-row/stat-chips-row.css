@@ -47,6 +47,12 @@
 @media (prefers-reduced-motion:reduce){
   .scr-js .scr-avatar{opacity:1;transform:none;animation:none}
 }
+/* reduced transparency: solid dividers and solid avatar rings — no
+   alpha-blended hairlines, so the row reads the same on any background. */
+@media (prefers-reduced-transparency:reduce){
+  .scr{--scr-line:color-mix(in srgb,var(--scr-ink) 28%,var(--scr-bg))}
+  .scr-avatar{border-color:var(--scr-bg)}
+}
 
 /* demo page only */
 .scr-demo-note{color:var(--soft);max-width:62ch;margin:18px 0 0}
