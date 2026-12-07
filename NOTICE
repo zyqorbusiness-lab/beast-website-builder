@@ -1,6 +1,12 @@
 NOTICE
 ======
 
+Licence scope: the original work in this repository - the skills in skills/,
+the components in components/, the documents in docs/ (except where a file
+states otherwise), and the tooling in tools/ and tests/ - is released under
+the MIT licence (see LICENSE). Third-party code and content listed below is
+NOT covered by that MIT licence and keeps its own licence.
+
 This repository bundles third-party open-source work. Including it here does
 not imply that any upstream author or organisation endorses this repository,
 Zyqor Studio, or any site built with it.
